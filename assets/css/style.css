@@ -1088,3 +1088,13 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
   .no-photo .about-text { order: 1; }
   .no-photo .portrait { order: 2; justify-self: end; position: sticky; top: 104px; }
 }
+
+/* El email del pie nunca se parte (nada de una letra suelta en la línea de abajo):
+   si no cabe, se hace más pequeño. Los tamaños se limitan respecto al ancho del bloque de contacto (cqi),
+   así también aguanta en tablets con el tamaño de letra del sistema aumentado. */
+.contact-grid { container-type: inline-size; }
+.contact .mail { white-space: nowrap; word-break: normal; overflow-wrap: normal; font-size: min(clamp(1.1rem, 2.4vw, 1.6rem), 7.6cqi); }
+@media (min-width: 1001px) {
+  .contact .mail { font-size: min(clamp(1.1rem, 2.4vw, 1.6rem), 2.6cqi); }
+  .contact-big { font-size: min(clamp(3rem, 8vw, 6.8rem), 8.8cqi); }
+}
