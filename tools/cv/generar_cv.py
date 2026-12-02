@@ -53,8 +53,11 @@ CONTENT = {
         'profile': 'Diseñadora web y UX/UI con seis años de experiencia en diseño gráfico, branding y e-commerce. '
                    'Diseño interfaces en Figma, de la estructura al prototipo, para que sean bonitas pero sobre todo '
                    'fáciles de usar, y sé maquetarlas con HTML, CSS (Flexbox, Grid, responsive) y JavaScript. Vengo de '
-                   'la dirección de arte y la identidad visual, y uso la IA generativa como herramienta, siempre con '
-                   'criterio y dirección creativa propia.',
+                   'la dirección de arte y la identidad visual: la IA generativa produce material rápido, pero necesita '
+                   'a alguien con criterio estético que defina el concepto, mantenga la coherencia de marca y corrija '
+                   'los errores, y ahí es donde entra mi perfil. También integro la IA en los flujos de trabajo, tanto en '
+                   'la organización del equipo como en el proceso de diseño, para que los diseñadores vayamos más rápido '
+                   'sin perder calidad.',
         'jobs': [{
             'role': 'Directora de Arte & Diseñadora Gráfica Senior', 'dates': '04/2021 — 07/2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
@@ -108,8 +111,10 @@ CONTENT = {
         'profile': 'Web and UX/UI designer with six years of experience in graphic design, branding and e-commerce. '
                    'I design interfaces in Figma, from structure to prototype, so they look good but above all are easy '
                    'to use, and I can build them with HTML, CSS (Flexbox, Grid, responsive) and JavaScript. I come from '
-                   'art direction and visual identity, and I use generative AI as a tool, always with judgment and my '
-                   'own creative direction.',
+                   'art direction and visual identity: generative AI produces material fast, but it needs someone with an '
+                   'eye for aesthetics to define the concept, keep the brand consistent and fix the mistakes, and that’s '
+                   'where I come in. I also bring AI into workflows, both in how the team is organized and in the design '
+                   'process, so designers can move faster without losing quality.',
         'jobs': [{
             'role': 'Art Director & Senior Graphic Designer', 'dates': '04/2021 — 07/2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
