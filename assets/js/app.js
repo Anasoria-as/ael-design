@@ -512,7 +512,7 @@
         }).join('') + '</div>' +
       '</section>' +
       '<section class="section wrap" style="padding-top:0">' +
-        '<div class="two-col">' +
+        '<div class="edu-stack">' +
           '<div><h2 class="h3">' + esc(ui('education')) + '</h2><div class="timeline">' + arr(SITE.education).map(function (x) {
             return '<article class="tl-item"><div class="tl-period">' + esc(x.period) + '</div><div><h3 class="tl-role">' + esc(t(x.title)) + '</h3><p class="tl-org">' + esc(x.school) + '</p></div></article>';
           }).join('') + '</div></div>' +

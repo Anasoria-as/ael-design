@@ -444,8 +444,9 @@ ul, ol { margin: 0; padding: 0; }
 .bullets li::before { content: ""; position: absolute; left: 0; top: .72em; width: .45rem; height: .45rem; background: var(--magenta); }
 @media (max-width: 640px) { .tl-item { grid-template-columns: 1fr; gap: .4rem; } }
 
-.two-col { display: grid; grid-template-columns: 1.4fr 1fr; gap: clamp(2rem, 5vw, 4rem); }
-@media (max-width: 900px) { .two-col { grid-template-columns: 1fr; } }
+/* Formación y, debajo, Idiomas (también en ordenador) */
+.edu-stack { display: grid; gap: clamp(3rem, 6vw, 4.5rem); }
+.edu-stack .lang-list { max-width: 640px; }
 .h3 { font-family: var(--serif); font-size: clamp(2rem, 4vw, 3rem); line-height: .95; margin-bottom: 1.2rem; }
 .lang-list { display: grid; }
 .lang-list div { display: flex; justify-content: space-between; gap: 1rem; padding-block: .9rem; border-top: 1px solid var(--line); font-size: 1.05rem; }
