@@ -655,18 +655,22 @@
   // Cuando cargan las fotos de una sección, las reparte: las apaisadas a todo el ancho y el resto en filas
   // equilibradas de hasta 4 (5 fotos → 3 + 2, 7 → 4 + 3…) sobre una rejilla de 12 columnas
   window.aelMedia = function (img) {
-    if (img.naturalWidth && img.naturalWidth / img.naturalHeight > 1.25) img.classList.add('wide');
     var box = img.parentNode;
     var all = box ? [].slice.call(box.querySelectorAll('img')) : [];
     if (!all.length || all.some(function (i) { return !i.complete; })) return;
+    all.forEach(function (i) {
+      if (i.naturalWidth && i.naturalWidth / i.naturalHeight > 1.25) { i.classList.add('wide'); i.classList.remove('lead'); i.style.removeProperty('--span'); }
+    });
     var tall = all.filter(function (i) { return !i.classList.contains('wide'); });
     var k = tall.length, rows = Math.ceil(k / 4), base = Math.floor(k / (rows || 1)), extra = k % (rows || 1), n = 0;
+    // en móvil van de dos en dos; si son impares, una va entera: la que abre la última fila si así no se descuadran las parejas
+    var lastStart = k - (rows ? base : 0), lead = k % 2 ? (lastStart % 2 ? 0 : lastStart) : -1;
     box.setAttribute('data-k', k);
     for (var r = 0; r < rows; r++) {
       var size = base + (r < extra ? 1 : 0);
       for (var j = 0; j < size; j++, n++) {
         tall[n].style.setProperty('--span', 12 / size);
-        tall[n].classList.toggle('lead', k % 2 === 1 && n === 0);   // en móvil, si son impares, la primera va entera
+        tall[n].classList.toggle('lead', n === lead);
       }
     }
   };

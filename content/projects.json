@@ -204,11 +204,33 @@
           "en": "Photography and sets"
         },
         "text": {
-          "es": "Ideé la estética de los sets de fotografía de producto y dirigí el estilo de las sesiones. Las fotos de producto con fondo blanco las hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado. Además, llevé las fotos de ambiente del estudio a la IA generativa (Nano Banana), manteniendo la misma dirección de arte.",
-          "en": "I came up with the look of the product photo sets and directed the style of the shoots. My colleague and I shot the white-background product photos, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out. I also moved the room photos from the studio to generative AI (Nano Banana), keeping the same art direction."
+          "es": "Ideé la estética de los sets de fotografía y dirigí el estilo de las sesiones. Las fotos de ambiente de las sesiones con cámara también las hacía yo. Las de producto con fondo blanco las hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado.",
+          "en": "I came up with the look of the photo sets and directed the style of the shoots. I also took the room photos in the camera sessions myself. My colleague and I shot the white-background product photos, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out."
         },
         "images": [
-          "assets/img/proyectos/vaukura-producto.jpg"
+          "assets/img/proyectos/vaukura-sesion-olivo.jpg",
+          "assets/img/proyectos/vaukura-sesion-olivo-detalle.jpg",
+          "assets/img/proyectos/vaukura-sesion-anfora.jpg",
+          "assets/img/proyectos/vaukura-sesion-anfora-detalle.jpg",
+          "assets/img/proyectos/vaukura-sesion-jarron.jpg",
+          "assets/img/proyectos/books-ia-maren-estudio.jpg",
+          "assets/img/proyectos/vaukura-producto-averly.jpg"
+        ]
+      },
+      {
+        "title": {
+          "es": "Ambientes con IA",
+          "en": "AI-generated rooms"
+        },
+        "text": {
+          "es": "Con la misma dirección de arte de las sesiones, llevé también las fotos de ambiente a la IA generativa (Nano Banana). Partía de la foto de producto y de una idea clara de cada espacio, y revisaba cada imagen antes de publicarla para que encajara en la web junto a las fotos de cámara.",
+          "en": "With the same art direction as the shoots, I also took the room photos into generative AI (Nano Banana). I started from the product photo and a clear idea of each space, and reviewed every image before publishing it so it would sit naturally on the site next to the camera photos."
+        },
+        "images": [
+          "assets/img/proyectos/vaukura-ia-consola.jpg",
+          "assets/img/proyectos/vaukura-ia-consola-detalle.jpg",
+          "assets/img/proyectos/vaukura-ia-mesa-blanca.jpg",
+          "assets/img/proyectos/vaukura-ia-mesa-blanca-detalle.jpg"
         ]
       },
       {
