@@ -44,12 +44,12 @@
       "en": "Vaukura"
     },
     "kind": {
-      "es": "Dirección de arte · Branding · E-commerce",
-      "en": "Art direction · Branding · E-commerce"
+      "es": "Dirección de arte · Branding · UX/UI e-commerce",
+      "en": "Art direction · Branding · E-commerce UX/UI"
     },
     "summary": {
-      "es": "Dirección de arte y rediseño integral de la marca de mobiliario: identidad visual, tienda online, piezas impresas y digitales, redes sociales y fotografía. La web que diseñé en Figma es la que está publicada hoy.",
-      "en": "Art direction and a full redesign of the furniture brand: visual identity, online store, print and digital pieces, social media and photography. The site I designed in Figma is the one live today."
+      "es": "Rediseño integral de la marca de mobiliario y de su tienda online: nueva identidad, web diseñada en Figma, fotografía y redes sociales, y una experiencia de compra pensada a partir de las dudas reales de los clientes. La web que diseñé es la que está publicada hoy.",
+      "en": "A full redesign of the furniture brand and its online store: new identity, a website designed in Figma, photography and social media, and a shopping experience built around customers’ real questions. The site I designed is the one live today."
     },
     "role": {
       "es": "Directora de Arte & Diseñadora Gráfica Senior",
@@ -71,32 +71,110 @@
     "sections": [
       {
         "title": {
-          "es": "Contexto",
-          "en": "Context"
+          "es": "El reto",
+          "en": "The challenge"
         },
         "text": {
-          "es": "Vaukura vende online mobiliario, iluminación y decoración de estilo nórdico e industrial, con un catálogo de unos 400 productos. El objetivo era una web más visual y atractiva, en la que el producto fuera el protagonista.",
-          "en": "Vaukura sells Nordic and industrial-style furniture, lighting and decor online, with a catalogue of around 400 products. The goal was a more visual and appealing site where the product takes centre stage."
+          "es": "Vaukura vende online mobiliario, iluminación y decoración de estilo nórdico e industrial, con un catálogo de unos 400 productos. La marca y la web se habían quedado anticuadas: no transmitían el estilo del producto y la tienda no ayudaba a vender. Había que cambiarlo todo, de la identidad a la experiencia de compra.",
+          "en": "Vaukura sells Nordic and industrial-style furniture, lighting and decor online, with a catalogue of around 400 products. The brand and the website had become outdated: they didn’t convey the style of the products and the store didn’t help sell. Everything had to change, from the identity to the shopping experience."
         }
       },
       {
         "title": {
-          "es": "Estrategia y dirección visual",
-          "en": "Strategy and visual direction"
+          "es": "Nueva identidad",
+          "en": "New identity"
         },
         "text": {
-          "es": "Me ocupé de la gestión integral de la identidad visual de Vaukura. Rediseñé la marca con una estrategia clara: un universo visual limpio, sofisticado y de estética nórdica, pensado para que la tienda online convierta.",
-          "en": "I managed Vaukura’s visual identity end to end. I redesigned the brand with a clear strategy: a clean, sophisticated, Nordic-inspired visual world built to make the online store convert."
+          "es": "Rediseñé la identidad por completo: nuevo logotipo, colores y tipografía, con un universo visual limpio, sofisticado y de estética nórdica. El logotipo es tipográfico, en minúsculas, con una v construida con tres piezas, y es el que hoy firma la web y las redes de la marca.",
+          "en": "I redesigned the identity from scratch: a new logo, colours and typography, with a clean, sophisticated, Nordic-inspired visual world. The logo is a lowercase wordmark with a v built from three pieces, and it signs the brand’s website and social media today."
         }
       },
       {
         "title": {
-          "es": "Web y e-commerce",
-          "en": "Website and e-commerce"
+          "es": "Escuchar al cliente",
+          "en": "Listening to customers"
         },
         "text": {
-          "es": "Diseñé en Figma la estructura y la interfaz completas de la web y coordiné su implementación con el equipo de desarrollo externo. En el día a día decidía cómo se presentaba cada producto: el orden de las fotos, qué cualidades destacar y el SEO on-page de cada ficha.",
-          "en": "I designed the full structure and interface of the site in Figma and coordinated its implementation with the external development team. Day to day, I decided how each product was presented: photo order, which qualities to highlight and the on-page SEO of each listing."
+          "es": "Trabajé muy cerca de los clientes y sus dudas se repetían una y otra vez: las medidas exactas de cada mueble y cuánto costaba el envío. Esas dos preguntas guiaron muchas de las decisiones de la nueva web.",
+          "en": "I worked very close to customers, and the same questions came up again and again: the exact dimensions of each piece and how much shipping cost. Those two questions drove many of the decisions behind the new site."
+        }
+      },
+      {
+        "title": {
+          "es": "Recorrido del cliente",
+          "en": "Customer journey"
+        },
+        "text": {
+          "es": "Cómo compra un cliente de Vaukura, qué necesita en cada paso y qué cambiamos para que no se quedara por el camino.",
+          "en": "How a Vaukura customer buys, what they need at each step and what we changed so they wouldn’t drop off along the way."
+        },
+        "journey": [
+          {
+            "stage": {
+              "es": "Inspiración",
+              "en": "Inspiration"
+            },
+            "need": {
+              "es": "Imaginar el mueble en su casa.",
+              "en": "To picture the piece in their home."
+            },
+            "change": {
+              "es": "Fotos de ambiente con una misma dirección de arte, primero en estudio y después con IA.",
+              "en": "Room photos with one consistent art direction, first in the studio and later with AI."
+            }
+          },
+          {
+            "stage": {
+              "es": "Medidas",
+              "en": "Dimensions"
+            },
+            "need": {
+              "es": "Saber si el mueble cabe antes de comprarlo.",
+              "en": "To know whether the piece fits before buying it."
+            },
+            "change": {
+              "es": "Medidas claras y visibles en cada ficha de producto.",
+              "en": "Clear, visible dimensions on every product page."
+            }
+          },
+          {
+            "stage": {
+              "es": "Coste total",
+              "en": "Total cost"
+            },
+            "need": {
+              "es": "Conocer el precio final sin sorpresas.",
+              "en": "To know the final price with no surprises."
+            },
+            "change": {
+              "es": "Envío gratis, integrado en el precio de cada producto.",
+              "en": "Free shipping, built into each product’s price."
+            }
+          },
+          {
+            "stage": {
+              "es": "Carrito y pago",
+              "en": "Cart and checkout"
+            },
+            "need": {
+              "es": "Terminar la compra sin errores.",
+              "en": "To finish the purchase without errors."
+            },
+            "change": {
+              "es": "Migración de WordPress a una plataforma de e-commerce profesional, con un proceso de compra fiable.",
+              "en": "A move from WordPress to a professional e-commerce platform, with a reliable checkout."
+            }
+          }
+        ]
+      },
+      {
+        "title": {
+          "es": "Cestas abandonadas",
+          "en": "Abandoned carts"
+        },
+        "text": {
+          "es": "Revisando las cestas abandonadas, que eran muchas, encontramos dos causas. Mucha gente usaba el carrito solo para ver cuánto costaba el envío, y otros se encontraban errores del propio formulario de compra (por ejemplo, no aceptaba bien el DNI o el nombre), así que lo dejaban y se iban a otra web. Lo resolvimos integrando el envío en el precio y migrando a una plataforma de e-commerce profesional.",
+          "en": "Looking at abandoned carts, of which there were many, we found two causes. Many people used the cart just to check the shipping cost, and others ran into errors in the checkout form itself (for example, it wouldn’t accept the ID number or the name properly), so they gave up and went to another site. We fixed it by building shipping into the price and moving to a professional e-commerce platform."
         }
       },
       {
@@ -111,12 +189,32 @@
       },
       {
         "title": {
-          "es": "Logotipo",
-          "en": "Logo"
+          "es": "Web y e-commerce",
+          "en": "Website and e-commerce"
         },
         "text": {
-          "es": "Creé el logotipo de Vaukura: un logotipo tipográfico en minúsculas, con una v construida con tres piezas. Es el que hoy firma la web y las redes de la marca.",
-          "en": "I created the Vaukura logo: a lowercase wordmark with a v built from three pieces. It is the one that signs the brand’s website and social media today."
+          "es": "Diseñé en Figma la estructura y la interfaz completas de la web y coordiné su implementación con el equipo de desarrollo externo. En el día a día decidía cómo se presentaba cada producto: el orden de las fotos, qué cualidades destacar y el SEO on-page de cada ficha.",
+          "en": "I designed the full structure and interface of the site in Figma and coordinated its implementation with the external development team. Day to day, I decided how each product was presented: photo order, which qualities to highlight and the on-page SEO of each listing."
+        }
+      },
+      {
+        "title": {
+          "es": "Fotografía y sets",
+          "en": "Photography and sets"
+        },
+        "text": {
+          "es": "Ideé la estética de los sets de fotografía de producto y dirigí el estilo de las sesiones. Las fotos de producto con fondo blanco las hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado. Además, llevé las fotos de ambiente del estudio a la IA generativa (Nano Banana), manteniendo la misma dirección de arte.",
+          "en": "I came up with the look of the product photo sets and directed the style of the shoots. My colleague and I shot the white-background product photos, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out. I also moved the room photos from the studio to generative AI (Nano Banana), keeping the same art direction."
+        }
+      },
+      {
+        "title": {
+          "es": "Redes sociales",
+          "en": "Social media"
+        },
+        "text": {
+          "es": "Llevé la dirección visual del canal de Instagram (@vaukura), cuidando la coherencia cromática y compositiva de todo el feed para que se viera como una sola marca.",
+          "en": "I led the visual direction of the Instagram channel (@vaukura), keeping the colour palette and composition consistent across the whole feed so it reads as one brand."
         }
       },
       {
@@ -139,40 +237,24 @@
       },
       {
         "title": {
-          "es": "Redes sociales",
-          "en": "Social media"
-        },
-        "text": {
-          "es": "Llevé la dirección visual del canal de Instagram (@vaukura), cuidando la coherencia cromática y compositiva de todo el feed para que se viera como una sola marca.",
-          "en": "I led the visual direction of the Instagram channel (@vaukura), keeping the colour palette and composition consistent across the whole feed so it reads as one brand."
-        }
-      },
-      {
-        "title": {
-          "es": "Fotografía y sets",
-          "en": "Photography and sets"
-        },
-        "text": {
-          "es": "Ideé la estética de los sets de fotografía de producto y dirigí el estilo de las sesiones. Las fotos de producto con fondo blanco las hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado. Además, llevé las fotos de ambiente del estudio a la IA generativa (Nano Banana), manteniendo la misma dirección de arte.",
-          "en": "I came up with the look of the product photo sets and directed the style of the shoots. My colleague and I shot the white-background product photos, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out. I also moved the room photos from the studio to generative AI (Nano Banana), keeping the same art direction."
-        }
-      },
-      {
-        "title": {
           "es": "Proceso",
           "en": "Process"
         },
         "list": {
           "es": [
+            "Escucha de las dudas de los clientes",
+            "Nueva identidad: logotipo, colores y tipografía",
             "Estructura y navegación del catálogo",
             "Diseño de la interfaz en Figma",
-            "Fichas de producto: orden de fotos y atributos clave",
+            "Revisión de las cestas abandonadas y del proceso de compra",
             "Seguimiento de la implementación con desarrollo"
           ],
           "en": [
+            "Listening to customers’ questions",
+            "New identity: logo, colours and typography",
             "Catalogue structure and navigation",
             "Interface design in Figma",
-            "Product pages: photo order and key attributes",
+            "Review of abandoned carts and the checkout",
             "Following up the build with development"
           ]
         }
@@ -183,8 +265,8 @@
           "en": "Outcome"
         },
         "text": {
-          "es": "Es la web publicada hoy en vaukura.com. Las ventas empezaron a subir a medida que la tienda se volvía más visual y atractiva.",
-          "en": "It's the site live today at vaukura.com. Sales started to rise as the store became more visual and appealing."
+          "es": "Es la web publicada hoy en vaukura.com: una marca nueva de arriba abajo, una tienda más visual, un precio final sin sorpresas y un proceso de compra más fiable. Las ventas empezaron a subir a medida que la tienda se volvía más visual y atractiva.",
+          "en": "It’s the site live today at vaukura.com: a brand-new identity from top to bottom, a more visual store, a final price with no surprises and a more reliable checkout. Sales started to rise as the store became more visual and appealing."
         }
       }
     ],
@@ -247,12 +329,12 @@
       "en": "Cashdisplay"
     },
     "kind": {
-      "es": "Dirección de arte · Catálogo · E-commerce",
-      "en": "Art direction · Catalogue · E-commerce"
+      "es": "Rediseño web · E-commerce B2B · Dirección de arte",
+      "en": "Web redesign · B2B e-commerce · Art direction"
     },
     "summary": {
-      "es": "Dirección de arte de Cashdisplay: catálogo impreso, web y e-commerce, y una nueva línea visual para redes sociales.",
-      "en": "Art direction for Cashdisplay: printed catalogue, website and e-commerce, and a new visual line for social media."
+      "es": "Refresh de marca y rediseño de la tienda online B2B de soportes publicitarios, con unos 3.000 productos para empresas, además del catálogo impreso y la línea visual de redes sociales.",
+      "en": "Brand refresh and redesign of the B2B online store for advertising displays, with around 3,000 products for businesses, plus the printed catalogue and the visual line for social media."
     },
     "role": {
       "es": "Directora de Arte & Responsable de Diseño",
@@ -274,13 +356,97 @@
     "sections": [
       {
         "title": {
-          "es": "Contexto",
-          "en": "Context"
+          "es": "El reto",
+          "en": "The challenge"
         },
         "text": {
-          "es": "Cashdisplay es una firma referente en soportes publicitarios, expositores y equipamiento para retail y eventos: roll-ups, expositores, señalética y material para punto de venta. Un catálogo técnico y muy amplio, de unos 3.000 productos, pensado para empresas.",
-          "en": "Cashdisplay is a leading brand in advertising displays, stands and equipment for retail and events: roll-ups, stands, signage and point-of-sale material. A broad, technical catalogue of around 3,000 products, aimed at businesses."
+          "es": "Cashdisplay es una firma referente en soportes publicitarios, expositores y equipamiento para retail y eventos: roll-ups, expositores, señalética y material para punto de venta. Un catálogo técnico y muy amplio, de unos 3.000 productos, pensado para empresas. La web se había quedado anticuada y, con un catálogo tan grande, iba muy lenta.",
+          "en": "Cashdisplay is a leading brand in advertising displays, stands and equipment for retail and events: roll-ups, stands, signage and point-of-sale material. A broad, technical catalogue of around 3,000 products, aimed at businesses. The site had become outdated and, with such a large catalogue, it was very slow."
         }
+      },
+      {
+        "title": {
+          "es": "Refresh de marca",
+          "en": "Brand refresh"
+        },
+        "text": {
+          "es": "Sin cambiar el logotipo, actualicé la marca: un rojo más intenso pensado para pantalla y una línea visual más actual y coherente en la web, el catálogo y las redes. Un cambio más discreto que el de Vaukura, para que la marca siguiera siendo reconocible para sus clientes de siempre.",
+          "en": "Without changing the logo, I refreshed the brand: a more intense red designed for screens and a more current, consistent visual line across the website, the catalogue and social media. A subtler change than Vaukura’s, so the brand would stay recognisable to its long-standing customers."
+        }
+      },
+      {
+        "title": {
+          "es": "Rediseño de la web",
+          "en": "Website redesign"
+        },
+        "text": {
+          "es": "La nueva tienda se montó en otra plataforma y otro servidor para que el catálogo cargara rápido, y la desarrolló una agencia de e-commerce externa. Su primera versión tenía muchos fallos de diseño, así que me tocó revisarla y corregirla plantilla a plantilla, hasta acabar rediseñando la web entera.",
+          "en": "The new store was built on a different platform and server so the catalogue would load fast, and it was developed by an external e-commerce agency. Their first version had many design flaws, so I reviewed and fixed it template by template, until I had redesigned the whole site."
+        }
+      },
+      {
+        "title": {
+          "es": "Escuchar al cliente B2B",
+          "en": "Listening to B2B customers"
+        },
+        "text": {
+          "es": "Los clientes eran empresas y sus dudas sobre cada producto eran muy técnicas. Por eso ampliamos las descripciones y las características de las fichas, para que respondieran a esas preguntas sin tener que llamar. También aprendí que, para un cliente de empresa, lo más importante después de comprar es tener sus facturas siempre a mano.",
+          "en": "The customers were businesses, and their questions about each product were very technical. So we expanded the descriptions and specifications on the product pages to answer those questions without a phone call. I also learned that, for a business customer, the most important thing after buying is having their invoices always at hand."
+        }
+      },
+      {
+        "title": {
+          "es": "Recorrido del cliente",
+          "en": "Customer journey"
+        },
+        "text": {
+          "es": "Cómo compra una empresa en Cashdisplay, qué necesita en cada paso y qué cambiamos.",
+          "en": "How a business buys from Cashdisplay, what it needs at each step and what we changed."
+        },
+        "journey": [
+          {
+            "stage": {
+              "es": "Búsqueda",
+              "en": "Search"
+            },
+            "need": {
+              "es": "Encontrar el soporte adecuado entre miles de productos.",
+              "en": "To find the right display among thousands of products."
+            },
+            "change": {
+              "es": "Una web nueva y más rápida, con el catálogo ordenado por categorías.",
+              "en": "A new, faster site with the catalogue organised by category."
+            }
+          },
+          {
+            "stage": {
+              "es": "Dudas técnicas",
+              "en": "Technical questions"
+            },
+            "need": {
+              "es": "Datos precisos antes de decidir.",
+              "en": "Precise information before deciding."
+            },
+            "change": {
+              "es": "Descripciones y características ampliadas en cada ficha.",
+              "en": "Expanded descriptions and specifications on every product page."
+            }
+          },
+          {
+            "stage": {
+              "es": "Pedido",
+              "en": "Order"
+            },
+            "need": {
+              "es": "Completar el pedido sin errores.",
+              "en": "To complete the order without errors."
+            },
+            "change": {
+              "es": "Nueva plataforma con un proceso de compra fiable: el formulario ya no fallaba con el DNI.",
+              "en": "A new platform with a reliable checkout: the form no longer failed on the ID number."
+            }
+          }
+        ]
       },
       {
         "title": {
@@ -310,6 +476,16 @@
         "text": {
           "es": "Ideé y desarrollé la estrategia visual y la propuesta gráfica para redes sociales. Definí la nueva línea estética de la marca en el entorno digital, con un sistema de plantillas, guías de contenido y dirección de arte para dar más presencia y coherencia visual a Cashdisplay.",
           "en": "I conceived and developed the visual strategy and graphic proposal for social media. I defined the brand’s new aesthetic line in the digital space, with a template system, content guidelines and art direction to give Cashdisplay more presence and visual consistency."
+        }
+      },
+      {
+        "title": {
+          "es": "Resultado",
+          "en": "Outcome"
+        },
+        "text": {
+          "es": "Una tienda más rápida con unos 3.000 productos, una marca actualizada sin perder su reconocimiento y unas fichas pensadas para resolver las dudas técnicas de los clientes de empresa.",
+          "en": "A faster store with around 3,000 products, a refreshed brand that kept its recognition, and product pages designed to answer business customers’ technical questions."
         }
       }
     ],

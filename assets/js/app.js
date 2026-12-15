@@ -593,6 +593,9 @@
     }).join('') + '</div>' : '';
 
     var sections = arr(p.sections).map(function (s) {
+      // Recorrido del cliente: pasos en fila con el cuadradito de la marca
+      var steps = arr(s.journey).filter(function (j) { return j && t(j.stage); });
+      if (steps.length) return journeyBlock(s, steps);
       // Si la sección tiene lista con elementos, se muestra la lista; si no, el texto
       var items = arr(s.list);
       var body = items.length
@@ -631,6 +634,21 @@
         '</a>' +
       '</article>' +
       contactSection();
+  }
+
+  // Recorrido del cliente (customer journey) de un caso: qué necesitaba el cliente en cada paso y qué cambiamos
+  var JOURNEY_TXT = { es: { need: 'El cliente necesitaba', change: 'Lo que cambiamos' }, en: { need: 'The customer needed', change: 'What we changed' } };
+  function journeyBlock(s, steps) {
+    var L = JOURNEY_TXT[lang] || JOURNEY_TXT.es;
+    return '<section class="case-sec is-journey"><h2>' + esc(t(s.title)) + '</h2>' +
+      (t(s.text) ? '<p class="journey-intro">' + esc(t(s.text)) + '</p>' : '') +
+      '<ol class="journey" style="--n:' + steps.length + '">' + steps.map(function (j, i) {
+        return '<li class="j-step"><span class="j-num mono">' + ('0' + (i + 1)).slice(-2) + '</span>' +
+          '<h3>' + esc(t(j.stage)) + '</h3>' +
+          (t(j.need) ? '<p class="j-need"><span class="mono">' + esc(L.need) + '</span>' + esc(t(j.need)) + '</p>' : '') +
+          (t(j.change) ? '<p class="j-change"><span class="mono">' + esc(L.change) + '</span>' + esc(t(j.change)) + '</p>' : '') +
+        '</li>';
+      }).join('') + '</ol></section>';
   }
 
   function renderFooter() {

@@ -398,14 +398,14 @@
       },
       "points": {
         "es": [
-          "Diseño completo en Figma de la interfaz y la estructura de vaukura.com (~400 productos) y cashdisplay.com, y coordinación de su implementación con un equipo de desarrollo externo.",
+          "Diseño completo en Figma de vaukura.com (~400 productos) y rediseño de cashdisplay.com sobre la versión de la agencia de desarrollo, coordinando la implementación con equipos externos.",
           "Mantenimiento y edición directa en WordPress: temas, páginas nuevas, fichas de producto e incidencias resueltas con código.",
           "Dirección de diseño de ambas webs: fotografía y orden de imágenes de producto, banners, newsletters, redes sociales y SEO on-page.",
           "Books fotográficos de mobiliario generados con IA (Gemini) y automatización de tareas repetitivas con Claude, siempre con dirección creativa propia.",
           "Sistema de nombres y carpetas del equipo de diseño en el servidor compartido."
         ],
         "en": [
-          "Full Figma design of the interface and structure of vaukura.com (~400 products) and cashdisplay.com, and coordination of their implementation with an external development team.",
+          "Full Figma design of vaukura.com (~400 products) and a redesign of cashdisplay.com on top of the development agency’s version, coordinating the build with external teams.",
           "Hands-on WordPress maintenance: themes, new pages, product listings and code-level fixes.",
           "Design lead for both sites: product photography and image order, banners, newsletters, social media and on-page SEO.",
           "AI-generated furniture photo books (Gemini) and automation of repetitive tasks with Claude, always under my own creative direction.",

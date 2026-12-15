@@ -343,6 +343,52 @@ singletons:
             name: item
             label: punto
             widget: text
+      - name: journey
+        label: Recorrido del cliente (opcional)
+        hint: Si añades pasos, la sección se muestra como un mapa del recorrido del cliente. El texto de arriba sale como introducción.
+        widget: list
+        required: false
+        collapsed: true
+        label_singular: paso
+        summary: '{{fields.stage.es}}'
+        fields:
+        - name: stage
+          label: Paso
+          widget: object
+          collapsed: false
+          fields:
+          - name: es
+            label: Español
+            widget: string
+          - name: en
+            label: English
+            widget: string
+        - name: need
+          label: Qué necesitaba el cliente
+          widget: object
+          collapsed: false
+          fields:
+          - name: es
+            label: Español
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
+        - name: change
+          label: Qué cambiamos
+          widget: object
+          collapsed: false
+          fields:
+          - name: es
+            label: Español
+            widget: text
+            required: false
+          - name: en
+            label: English
+            widget: text
+            required: false
 - name: textos
   label: Textos de la web
   icon: article

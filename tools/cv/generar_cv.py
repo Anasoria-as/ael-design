@@ -62,8 +62,8 @@ CONTENT = {
             'role': 'Directora de Arte & Diseñadora Gráfica Senior', 'dates': '04/2021 — 07/2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
             'points': [
-                'Diseño completo en Figma de la interfaz y la estructura de vaukura.com (~400 productos) y '
-                'cashdisplay.com (~3.000), y coordinación de su implementación con un equipo de desarrollo externo.',
+                'Diseño completo en Figma de vaukura.com (~400 productos) y rediseño de cashdisplay.com (~3.000) sobre '
+                'la versión de la agencia de desarrollo, coordinando la implementación con equipos externos.',
                 'Mantenimiento y edición directa en WordPress: personalización de temas, páginas nuevas, fichas de '
                 'producto e incidencias resueltas con código.',
                 'Dirección de arte de ambas marcas: rediseño de la identidad y el logotipo de Vaukura, fotografía de '
@@ -80,10 +80,10 @@ CONTENT = {
              'text': 'Diseño completo en Figma de la tienda online: estructura, navegación e interfaz. Es la web '
                      'publicada hoy, desarrollada a partir de mi diseño.',
              'chips': ['Figma', 'UX/UI', 'E-commerce'], 'url': 'anasoriaael.com/proyectos/vaukura/'},
-            {'tag': 'P/02 · Diseño web · Figma', 'title': 'Web de Cashdisplay',
-             'text': 'Diseño completo en Figma de la web y la tienda online de soportes publicitarios: un catálogo '
-                     'técnico de unos 3.000 productos.',
-             'chips': ['Figma', 'UX/UI', 'E-commerce B2B'], 'url': 'anasoriaael.com/proyectos/cashdisplay/'},
+            {'tag': 'P/02 · Rediseño web · B2B', 'title': 'Web de Cashdisplay',
+             'text': 'Refresh de marca y rediseño de la tienda online de soportes publicitarios: un catálogo '
+                     'técnico de unos 3.000 productos para empresas.',
+             'chips': ['UX/UI', 'Rediseño', 'E-commerce B2B'], 'url': 'anasoriaael.com/proyectos/cashdisplay/'},
         ],
         'education': [
             ('2024 — 2025', 'Máster en Programación para Creativos', 'LABASAD'),
@@ -119,8 +119,8 @@ CONTENT = {
             'role': 'Art Director & Senior Graphic Designer', 'dates': '04/2021 — 07/2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
             'points': [
-                'Designed the full interface and structure of vaukura.com (~400 products) and cashdisplay.com '
-                '(~3,000) in Figma, and coordinated their build with an external development team.',
+                'Designed vaukura.com (~400 products) end to end in Figma and redesigned cashdisplay.com (~3,000) on '
+                'top of the development agency’s version, coordinating the build with external teams.',
                 'Hands-on WordPress maintenance and edits: theme customization, new pages, product listings and '
                 'code-level fixes.',
                 'Art direction for both brands: Vaukura’s identity and logo redesign, product photography with my own '
@@ -137,10 +137,10 @@ CONTENT = {
              'text': 'Full Figma design of the online store: structure, navigation and interface. It is the live '
                      'website today, built from my design.',
              'chips': ['Figma', 'UX/UI', 'E-commerce'], 'url': 'anasoriaael.com/proyectos/vaukura/'},
-            {'tag': 'P/02 · Web design · Figma', 'title': 'Cashdisplay website',
-             'text': 'Full Figma design of the website and online store for advertising displays: a technical '
-                     'catalogue of around 3,000 products.',
-             'chips': ['Figma', 'UX/UI', 'B2B e-commerce'], 'url': 'anasoriaael.com/proyectos/cashdisplay/'},
+            {'tag': 'P/02 · Web redesign · B2B', 'title': 'Cashdisplay website',
+             'text': 'Brand refresh and redesign of the online store for advertising displays: a technical '
+                     'catalogue of around 3,000 products for businesses.',
+             'chips': ['UX/UI', 'Redesign', 'B2B e-commerce'], 'url': 'anasoriaael.com/proyectos/cashdisplay/'},
         ],
         'education': [
             ('2024 — 2025', 'Master’s in Creative Programming', 'LABASAD'),

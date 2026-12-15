@@ -1120,3 +1120,32 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .timeline .tl-role { font-size: clamp(1.5rem, 2.6vw, 2rem); line-height: 1.1; }
 .timeline .tl-org { margin-top: .25rem; }
 .timeline .bullets { margin-top: .9rem; }
+
+/* Casos · recorrido del cliente: pasos en fila unidos por una línea fina, cada uno con el cuadradito de la marca
+   en un pastel distinto; lo que cambiamos va en una tarjeta «pegatina». En móvil, en vertical como la línea de tiempo */
+.case-sec.is-journey { grid-template-columns: 1fr; }
+.case-sec.is-journey .journey-intro { color: var(--muted); }
+.journey { list-style: none; margin: .8rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); gap: 1.4rem; }
+.j-step { position: relative; padding-top: 2.2rem; display: flex; flex-direction: column; }
+.j-step::before {
+  content: ""; position: absolute; top: 0; left: 0; z-index: 1;
+  width: 1rem; height: 1rem; background: var(--y); border: 1px solid var(--ink); border-radius: 3px;
+}
+.j-step:nth-child(4n+2)::before { background: var(--lav); }
+.j-step:nth-child(4n+3)::before { background: var(--pink); }
+.j-step:nth-child(4n+4)::before { background: var(--coral); }
+.j-step:not(:last-child)::after { content: ""; position: absolute; top: calc(.5rem - .5px); left: 1rem; right: -1.4rem; height: 1px; background: var(--ink); opacity: .3; }
+.j-num { position: absolute; top: .05rem; left: 1.45rem; z-index: 1; padding: 0 .35rem; background: var(--bg); font-size: .72rem; letter-spacing: .08em; color: var(--muted); }
+.j-step h3 { font-family: var(--serif); font-size: clamp(1.35rem, 2vw, 1.6rem); line-height: 1.1; margin-bottom: .8rem; }
+.case-sec .j-step p { font-size: .98rem; line-height: 1.5; }
+.j-step p .mono { display: block; font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); margin-bottom: .25rem; }
+.j-need { margin-bottom: .9rem; }
+.j-change { margin-top: auto; background: #fff; border: 1px solid var(--ink); border-bottom-width: 4px; border-radius: 10px; padding: .7rem .85rem .8rem; }
+@media (max-width: 900px) {
+  .journey { grid-template-columns: 1fr; gap: 0; }
+  .j-step { padding: 0 0 2rem 2.6rem; }
+  .j-step::before { top: .25rem; }
+  .j-step:not(:last-child)::after { top: 1.25rem; bottom: -.25rem; left: calc(.5rem - .5px); right: auto; width: 1px; height: auto; }
+  .j-num { position: static; display: block; margin-bottom: .25rem; padding: 0; background: none; }
+  .j-change { margin-top: 0; }
+}
