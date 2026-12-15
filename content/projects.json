@@ -23,16 +23,7 @@
         "assets/img/proyectos/web/vaukura-figma-movil-06.jpg"
       ]
     },
-    "gallery": [
-      "assets/img/proyectos/vaukura-figma-menu.jpg",
-      "assets/img/proyectos/vaukura-figma-categoria.jpg",
-      "assets/img/proyectos/vaukura-figma-producto.jpg",
-      "assets/img/proyectos/vaukura-logo-construccion.jpg",
-      "assets/img/proyectos/vaukura-logo-v.jpg",
-      "assets/img/proyectos/vaukura-logo-colores.jpg",
-      "assets/img/proyectos/vaukura-producto.jpg",
-      "assets/img/proyectos/vaukura-instagram.jpg"
-    ],
+    "gallery": [],
     "link": "https://www.vaukura.com",
     "year": "2021 — 2026",
     "client": {
@@ -87,7 +78,12 @@
         "text": {
           "es": "Rediseñé la identidad por completo: nuevo logotipo, colores y tipografía, con un universo visual limpio, sofisticado y de estética nórdica. El logotipo es tipográfico, en minúsculas, con una v construida con tres piezas, y es el que hoy firma la web y las redes de la marca.",
           "en": "I redesigned the identity from scratch: a new logo, colours and typography, with a clean, sophisticated, Nordic-inspired visual world. The logo is a lowercase wordmark with a v built from three pieces, and it signs the brand’s website and social media today."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/vaukura-logo-construccion.jpg",
+          "assets/img/proyectos/vaukura-logo-v.jpg",
+          "assets/img/proyectos/vaukura-logo-colores.jpg"
+        ]
       },
       {
         "title": {
@@ -183,9 +179,14 @@
           "en": "From Figma to the website"
         },
         "text": {
-          "es": "Diseñé en Figma todas las plantillas de la tienda antes de pasarlas a desarrollo: la home, el menú con todo el árbol de categorías, las páginas de categoría con accesos visuales a cada subcategoría y filtros, y la ficha de producto con galería, variantes de color y tamaño, precios por volumen, medidas y productos para combinar. Al final de la página puedes ver algunas de las pantallas originales.",
-          "en": "I designed every template of the store in Figma before handing it over to development: the home page, the menu with the full category tree, category pages with visual shortcuts to each subcategory and filters, and the product page with gallery, colour and size variants, volume pricing, dimensions and products to pair with. Some of the original screens are at the end of the page."
-        }
+          "es": "Diseñé en Figma todas las plantillas de la tienda antes de pasarlas a desarrollo: la home, el menú con todo el árbol de categorías, las páginas de categoría con accesos visuales a cada subcategoría y filtros, y la ficha de producto con galería, variantes de color y tamaño, precios por volumen, medidas y productos para combinar. Aquí debajo tienes algunas de las pantallas originales.",
+          "en": "I designed every template of the store in Figma before handing it over to development: the home page, the menu with the full category tree, category pages with visual shortcuts to each subcategory and filters, and the product page with gallery, colour and size variants, volume pricing, dimensions and products to pair with. Some of the original screens are right below."
+        },
+        "images": [
+          "assets/img/proyectos/vaukura-figma-menu.jpg",
+          "assets/img/proyectos/vaukura-figma-categoria.jpg",
+          "assets/img/proyectos/vaukura-figma-producto.jpg"
+        ]
       },
       {
         "title": {
@@ -205,7 +206,10 @@
         "text": {
           "es": "Ideé la estética de los sets de fotografía de producto y dirigí el estilo de las sesiones. Las fotos de producto con fondo blanco las hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado. Además, llevé las fotos de ambiente del estudio a la IA generativa (Nano Banana), manteniendo la misma dirección de arte.",
           "en": "I came up with the look of the product photo sets and directed the style of the shoots. My colleague and I shot the white-background product photos, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out. I also moved the room photos from the studio to generative AI (Nano Banana), keeping the same art direction."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/vaukura-producto.jpg"
+        ]
       },
       {
         "title": {
@@ -215,7 +219,10 @@
         "text": {
           "es": "Llevé la dirección visual del canal de Instagram (@vaukura), cuidando la coherencia cromática y compositiva de todo el feed para que se viera como una sola marca.",
           "en": "I led the visual direction of the Instagram channel (@vaukura), keeping the colour palette and composition consistent across the whole feed so it reads as one brand."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/vaukura-instagram.jpg"
+        ]
       },
       {
         "title": {
@@ -508,9 +515,7 @@
     "art": "magenta",
     "art_word": "ferias",
     "cover": "assets/img/proyectos/eventos-ferias.jpg",
-    "gallery": [
-      "assets/img/proyectos/eventos-ferias-stand.jpg"
-    ],
+    "gallery": [],
     "link": "",
     "year": "",
     "client": {
@@ -553,7 +558,10 @@
         "text": {
           "es": "Diseñé el visual del stand de Cashdisplay para sus ferias, con una misma línea gráfica en la trasera de gran formato y en todos los soportes expuestos, para que el stand se leyera de un vistazo como una sola marca.",
           "en": "I designed the visual for Cashdisplay’s trade fair stand, with one graphic line across the large-format back wall and every display on show, so the stand read at a glance as a single brand."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/eventos-ferias-stand.jpg"
+        ]
       },
       {
         "title": {
@@ -613,15 +621,7 @@
     "art": "black",
     "art_word": "cars",
     "cover": "assets/img/proyectos/coches-eventos.jpg",
-    "gallery": [
-      "assets/img/proyectos/coches-eventos-flota.jpg",
-      "assets/img/proyectos/coches-eventos-detalle.jpg",
-      "assets/img/proyectos/coches-eventos-movil.jpg",
-      "assets/img/proyectos/coches-eventos-1.jpg",
-      "assets/img/proyectos/coches-eventos-2.jpg",
-      "assets/img/proyectos/coches-eventos-3.jpg",
-      "assets/img/proyectos/coches-eventos-4.jpg"
-    ],
+    "gallery": [],
     "link": "",
     "year": "",
     "client": {
@@ -659,7 +659,12 @@
         "text": {
           "es": "El proyecto era una web para alquilar coches clásicos y de lujo para bodas y eventos. La web ya no está en línea, así que la maqueta que ves es una recreación de cómo era, hecha con las fotos originales.",
           "en": "The project was a website to rent classic and luxury cars for weddings and events. The site is no longer online, so the mockup you see is a recreation of how it looked, built with the original photos."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/coches-eventos-flota.jpg",
+          "assets/img/proyectos/coches-eventos-detalle.jpg",
+          "assets/img/proyectos/coches-eventos-movil.jpg"
+        ]
       },
       {
         "title": {
@@ -669,7 +674,13 @@
         "text": {
           "es": "Desplazar cada coche para hacerle una sesión de fotos era muy difícil, así que creé las imágenes con IA: cada coche en un escenario elegante, con una luz y un estilo comunes para toda la colección.",
           "en": "Moving each car for a photo shoot was very hard, so I created the images with AI: every car in an elegant setting, with the same light and style across the whole collection."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/coches-eventos-1.jpg",
+          "assets/img/proyectos/coches-eventos-2.jpg",
+          "assets/img/proyectos/coches-eventos-3.jpg",
+          "assets/img/proyectos/coches-eventos-4.jpg"
+        ]
       },
       {
         "title": {
@@ -864,7 +875,8 @@
         "text": {
           "es": "Desliza la línea de las imágenes para comparar: a un lado, la foto de estudio con fondo blanco; al otro, el mismo mueble en su ambiente creado con IA.",
           "en": "Drag the line on the images to compare: on one side, the white-background studio photo; on the other, the same piece in its AI-created room."
-        }
+        },
+        "compare": true
       },
       {
         "title": {
@@ -953,13 +965,7 @@
     "art": "black",
     "art_word": "80s",
     "cover": "assets/img/proyectos/movida-80.jpg",
-    "gallery": [
-      "assets/img/proyectos/movida-80-1.jpg",
-      "assets/img/proyectos/movida-80-2.jpg",
-      "assets/img/proyectos/movida-80-3.jpg",
-      "assets/img/proyectos/movida-80-4.jpg",
-      "assets/img/proyectos/movida-80-5.jpg"
-    ],
+    "gallery": [],
     "link": "",
     "year": "",
     "client": {
@@ -1021,7 +1027,14 @@
         "text": {
           "es": "La portada mezcla un rótulo de neón rosa con un efecto de color desplazado sobre la foto en blanco y negro, y la palabra «Exposición» repetida en vertical. Dentro, cada doble página combina una foto grande con una cita de los protagonistas, y algunas páginas van teñidas de verde agua o amarillo.",
           "en": "The cover mixes a pink neon sign with a shifted-colour effect over the black-and-white photo, and the word «Exposición» repeated vertically. Inside, each spread pairs a large photo with a quote from the people in it, and some pages are tinted aqua or yellow."
-        }
+        },
+        "images": [
+          "assets/img/proyectos/movida-80-1.jpg",
+          "assets/img/proyectos/movida-80-2.jpg",
+          "assets/img/proyectos/movida-80-3.jpg",
+          "assets/img/proyectos/movida-80-4.jpg",
+          "assets/img/proyectos/movida-80-5.jpg"
+        ]
       }
     ]
   }

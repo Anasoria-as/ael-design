@@ -238,7 +238,7 @@ singletons:
       widget: list
       required: false
       label_singular: imagen
-      hint: Imágenes extra que salen al final del caso.
+      hint: Imágenes extra que salen al final del caso. Mejor ponerlas en la sección de la que hablan.
       field:
         name: image
         label: Imagen
@@ -343,6 +343,22 @@ singletons:
             name: item
             label: punto
             widget: text
+      - name: images
+        label: Imágenes de esta sección
+        hint: Salen justo debajo del texto de la sección. Las apaisadas ocupan todo el ancho.
+        widget: list
+        required: false
+        collapsed: true
+        label_singular: imagen
+        field:
+          name: image
+          label: Imagen
+          widget: image
+      - name: compare
+        label: Mostrar aquí el comparador antes / después
+        widget: boolean
+        required: false
+        default: false
       - name: journey
         label: Recorrido del cliente (opcional)
         hint: Si añades pasos, la sección se muestra como un mapa del recorrido del cliente. El texto de arriba sale como introducción.

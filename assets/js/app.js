@@ -580,11 +580,14 @@
       next = PROJECTS[(i + k) % PROJECTS.length];
       if (!next.soon) break;
     }
+    // datos del proyecto en dos columnas (cliente y rol); las herramientas van aparte, en pastillas
     var meta = [
       [ui('client'), t(p.client)],
-      [ui('role'), t(p.role)],
-      [ui('tools'), arr(p.tools).join(', ')]
+      [ui('role'), t(p.role)]
     ].filter(function (m) { return m[1]; });
+    var tools = arr(p.tools).filter(Boolean);
+    var toolsHtml = tools.length ? '<div class="case-tools"><span class="mono muted">' + esc(ui('tools')) + '</span><ul>' +
+      tools.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' : '';
 
     // cifras destacadas del proyecto (números grandes)
     var stats = arr(p.stats).filter(function (s) { return s && t(s.value); });
@@ -601,8 +604,12 @@
       var body = items.length
         ? '<ul class="bullets">' + items.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
         : '<p>' + esc(t(s.text)) + '</p>';
-      return '<section class="case-sec"><h2>' + esc(t(s.title)) + '</h2><div>' + body + '</div></section>';
+      // las imágenes de la sección (y el comparador, si se marca aquí) salen justo debajo de su texto
+      var media = sectionMedia(s, p) + (s.compare ? compareBlock(p) : '');
+      return '<section class="case-sec' + (media ? ' has-media' : '') + '"><h2>' + esc(t(s.title)) + '</h2><div>' + body + '</div>' +
+        (media ? '<div class="case-media-wrap">' + media + '</div>' : '') + '</section>';
     }).join('');
+    var compareInSection = arr(p.sections).some(function (s) { return s && s.compare; });
 
     var gallery = (p.gallery && p.gallery.length)
       ? '<div class="gallery">' + p.gallery.map(function (g) {
@@ -622,11 +629,12 @@
           '<div class="case-meta">' + meta.map(function (m) {
             return '<div><span class="mono muted">' + esc(m[0]) + '</span><b>' + esc(m[1]) + '</b></div>';
           }).join('') + '</div>' +
+          toolsHtml +
           statsHtml +
         '</header>' +
         (p.web_preview && arr(p.web_preview.desktop).length ? webPreview(p) : '<div class="case-cover">' + art(p) + '</div>') +
         '<div class="case-sections">' + sections + '</div>' +
-        compareBlock(p) +
+        (compareInSection ? '' : compareBlock(p)) +
         gallery +
         '<a class="next" href="' + esc(projectUrl(next)) + '" data-cursor="view">' +
           '<span class="mono">' + esc(ui('next')) + '</span>' +
@@ -635,6 +643,33 @@
       '</article>' +
       contactSection();
   }
+
+  // Imágenes de una sección del caso: las apaisadas ocupan todo el ancho y el resto se reparte en columnas
+  function sectionMedia(s, p) {
+    var imgs = arr(s.images).map(function (g) { return g && (g.src || g); }).filter(Boolean);
+    if (!imgs.length) return '';
+    return '<div class="case-media">' + imgs.map(function (src) {
+      return '<img src="' + esc(src) + '" alt="' + esc(t(p.title)) + ' · ' + esc(t(s.title)) + '" loading="lazy" onload="window.aelMedia&&aelMedia(this)" onerror="window.aelMedia&&aelMedia(this)">';
+    }).join('') + '</div>';
+  }
+  // Cuando cargan las fotos de una sección, las reparte: las apaisadas a todo el ancho y el resto en filas
+  // equilibradas de hasta 4 (5 fotos → 3 + 2, 7 → 4 + 3…) sobre una rejilla de 12 columnas
+  window.aelMedia = function (img) {
+    if (img.naturalWidth && img.naturalWidth / img.naturalHeight > 1.25) img.classList.add('wide');
+    var box = img.parentNode;
+    var all = box ? [].slice.call(box.querySelectorAll('img')) : [];
+    if (!all.length || all.some(function (i) { return !i.complete; })) return;
+    var tall = all.filter(function (i) { return !i.classList.contains('wide'); });
+    var k = tall.length, rows = Math.ceil(k / 4), base = Math.floor(k / (rows || 1)), extra = k % (rows || 1), n = 0;
+    box.setAttribute('data-k', k);
+    for (var r = 0; r < rows; r++) {
+      var size = base + (r < extra ? 1 : 0);
+      for (var j = 0; j < size; j++, n++) {
+        tall[n].style.setProperty('--span', 12 / size);
+        tall[n].classList.toggle('lead', k % 2 === 1 && n === 0);   // en móvil, si son impares, la primera va entera
+      }
+    }
+  };
 
   // Recorrido del cliente (customer journey) de un caso: qué necesitaba el cliente en cada paso y qué cambiamos
   var JOURNEY_TXT = { es: { need: 'El cliente necesitaba', change: 'Lo que cambiamos' }, en: { need: 'The customer needed', change: 'What we changed' } };
