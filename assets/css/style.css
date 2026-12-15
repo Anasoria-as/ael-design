@@ -1167,6 +1167,8 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* una sola foto vertical o cuadrada entre apaisadas: centrada y a un tamaño cómodo, sin ocupar una pantalla entera */
 .case-media[data-k="1"] img:not(.wide) { grid-column: 1 / -1; justify-self: center; max-width: 760px; }
 .case-sec .compare-grid { margin-top: .4rem; }
+/* solo dos fotos verticales (p. ej. foto de producto): van bajo el texto, en su columna, para que no salgan enormes */
+@media (min-width: 761px) { .case-media[data-k="2"]:not(:has(.wide)) { margin-left: calc(260px + 2.5rem); } }
 @media (max-width: 640px) {
   .case-media { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .6rem; }
   .case-media img { grid-column: auto; }

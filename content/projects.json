@@ -204,15 +204,26 @@
           "en": "Photography and sets"
         },
         "text": {
-          "es": "Ideé la estética de los sets de fotografía y dirigí el estilo de las sesiones. Las fotos de ambiente de las sesiones con cámara también las hacía yo. Las de producto con fondo blanco las hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado.",
-          "en": "I came up with the look of the photo sets and directed the style of the shoots. I also took the room photos in the camera sessions myself. My colleague and I shot the white-background product photos, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out."
+          "es": "Ideé la estética de los sets de fotografía y dirigí el estilo de las sesiones. Las fotos de ambiente de las sesiones con cámara también las hacía yo.",
+          "en": "I came up with the look of the photo sets and directed the style of the shoots. I also took the room photos in the camera sessions myself."
         },
         "images": [
           "assets/img/proyectos/vaukura-sesion-olivo.jpg",
           "assets/img/proyectos/vaukura-sesion-olivo-detalle.jpg",
           "assets/img/proyectos/vaukura-sesion-anfora.jpg",
-          "assets/img/proyectos/vaukura-sesion-anfora-detalle.jpg",
-          "assets/img/proyectos/vaukura-sesion-jarron.jpg",
+          "assets/img/proyectos/vaukura-sesion-anfora-detalle.jpg"
+        ]
+      },
+      {
+        "title": {
+          "es": "Foto de producto",
+          "en": "Product photography"
+        },
+        "text": {
+          "es": "Las fotos de producto con fondo blanco salían de sesiones que hacía junto a mi compañera, y las editábamos con un método que creé para Vaukura: fondo blanco, pero con una sombra suave y concreta del producto en el suelo, para que nada pareciera plano ni recortado.",
+          "en": "The white-background product photos came from shoots I did with a colleague, and we edited them with a method I created for Vaukura: a white background, but with a soft, specific shadow under each product, so nothing looked flat or cut out."
+        },
+        "images": [
           "assets/img/proyectos/books-ia-maren-estudio.jpg",
           "assets/img/proyectos/vaukura-producto-averly.jpg"
         ]
@@ -230,7 +241,11 @@
           "assets/img/proyectos/vaukura-ia-consola.jpg",
           "assets/img/proyectos/vaukura-ia-consola-detalle.jpg",
           "assets/img/proyectos/vaukura-ia-mesa-blanca.jpg",
-          "assets/img/proyectos/vaukura-ia-mesa-blanca-detalle.jpg"
+          "assets/img/proyectos/vaukura-ia-mesa-blanca-detalle.jpg",
+          "assets/img/proyectos/vaukura-ia-mesa-roble.jpg",
+          "assets/img/proyectos/vaukura-ia-mesa-roble-detalle.jpg",
+          "assets/img/proyectos/vaukura-ia-mesa-verde.jpg",
+          "assets/img/proyectos/vaukura-ia-mesa-verde-detalle.jpg"
         ]
       },
       {
