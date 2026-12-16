@@ -1194,3 +1194,18 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 
 /* sin la luz lila que seguía al ratón: el cursor es solo el punto y el círculo */
 .cursor-glow { display: none !important; }
+
+/* cinta: los cuadraditos solo con colores de la web (rosa, lila, lima y coral; sin blanco) */
+.tape-track span:nth-child(4n+1)::after { background: var(--pink); }
+.tape-track span:nth-child(4n+2)::after { background: var(--lav); }
+.tape-track span:nth-child(4n+3)::after { background: var(--lime); }
+.tape-track span:nth-child(4n)::after { background: var(--coral); }
+
+/* botón «Ver proyectos» de la portada en rosa */
+.hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--pink); }
+
+/* selector de idioma ES/EN: el activo en coral */
+.seg:not(.webview-toggle) button[aria-pressed="true"] { background: var(--coral); }
+
+/* el cuadradito de «Ael.» siempre con esquinas rectas, como en el logo (antes unos eran rectos y otros redondeados) */
+.strength .slash::before, .skill-row .slash::before, .timeline .tl-item::before, .j-step::before { border-radius: 0; }

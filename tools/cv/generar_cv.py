@@ -201,7 +201,7 @@ a { color: inherit; text-decoration: none; }
 .badge { font-family: var(--mono); font-size: 9.2px; letter-spacing: .06em; text-transform: uppercase; background: var(--lav); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px 3px; transform: rotate(-3deg); }
 .sec { margin-top: 21px; }
 .sec-h { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
-.sq { width: 11px; height: 11px; border: 1px solid var(--ink); border-radius: 3px; flex: none; }
+.sq { width: 11px; height: 11px; border: 1px solid var(--ink); border-radius: 0; flex: none; }   /* recto, como el punto de «Ael.» */
 .sec-h h2 { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: -.005em; }
 .profile { font-size: 11.4px; line-height: 1.6; }
 .nw { white-space: nowrap; }
