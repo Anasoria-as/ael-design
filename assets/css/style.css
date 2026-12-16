@@ -309,6 +309,15 @@ ul, ol { margin: 0; padding: 0; }
   margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); scroll-padding-inline: var(--gutter);
 }
 .quotes::-webkit-scrollbar { display: none; }
+/* tarjetas con ancho y hueco en píxeles enteros: con anchos de 397,33 px Safari dejaba líneas negras fantasma
+   en los bordes de las tarjetas al desplazar la página o el carrusel */
+@supports (width: round(1.5px, 1px)) {
+  .quotes {
+    --qgap-px: round(var(--qgap), 1px);
+    column-gap: var(--qgap-px);
+    grid-auto-columns: round(down, calc((100% - (var(--per) - 1) * var(--qgap-px)) / var(--per)), 1px);
+  }
+}
 .quotes:focus-visible { outline-offset: -2px; }
 @media (max-width: 1099px) { .quotes { --per: 2.15; } }
 @media (max-width: 700px) { .quotes { --per: 1.12; } }
