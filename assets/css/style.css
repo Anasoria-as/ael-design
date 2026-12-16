@@ -1191,3 +1191,6 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 
 /* separadores de la cinta: el cuadradito de «Ael.» (cuadrado, borde fino de 1px) en vez de puntos redondos */
 .tape-track span::after { border-radius: 0; width: .3em; height: .3em; border: 1px solid var(--ink); }
+
+/* sin la luz lila que seguía al ratón: el cursor es solo el punto y el círculo */
+.cursor-glow { display: none !important; }

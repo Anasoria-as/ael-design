@@ -911,21 +911,20 @@
     }
   });
 
-  /* ---------- cursor: punto, anillo y luz ---------- */
+  /* ---------- cursor: punto y anillo (sin luz detrás) ---------- */
   var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
   var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (fine) {
     var dot = document.querySelector('.cursor-dot');
     var ring = document.querySelector('.cursor-ring');
     var ringLabel = ring.querySelector('span');
-    var glow = document.querySelector('.cursor-glow');
-    var mx = -500, my = -500, rx = mx, ry = my, gx = mx, gy = my, started = false;
+    var mx = -500, my = -500, rx = mx, ry = my, started = false;
     // al llegar desde otra página de la web (clic en un enlace), el cursor aparece donde estaba
     try {
       var last = JSON.parse(sessionStorage.getItem('ael-cursor') || 'null');
       var navType = performance.getEntriesByType ? (performance.getEntriesByType('navigation')[0] || {}).type : '';
       if (last && navType === 'navigate' && document.referrer.indexOf(location.origin) === 0) {
-        mx = rx = gx = last[0]; my = ry = gy = last[1]; started = true;
+        mx = rx = last[0]; my = ry = last[1]; started = true;
         dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
         root.classList.add('has-cursor');
       }
@@ -957,17 +956,14 @@
     window.addEventListener('pointermove', function (e) {
       mx = e.clientX; my = e.clientY; needCheck = true;
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
-      if (!started) { started = true; rx = gx = mx; ry = gy = my; root.classList.add('has-cursor'); }
+      if (!started) { started = true; rx = mx; ry = my; root.classList.add('has-cursor'); }
     }, { passive: true });
     document.addEventListener('pointerleave', function () { root.classList.remove('has-cursor'); started = false; });
 
     (function loop() {
       rx += (mx - rx) * (reduce ? 1 : 0.2);
       ry += (my - ry) * (reduce ? 1 : 0.2);
-      gx += (mx - gx) * 0.08;
-      gy += (my - gy) * 0.08;
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
-      glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
       if (needCheck && started) {
         needCheck = false;
         var d = darkUnder(mx, my);
