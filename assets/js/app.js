@@ -934,8 +934,28 @@
       try { if (started) sessionStorage.setItem('ael-cursor', JSON.stringify([mx, my])); } catch (e) {}
     });
 
+    // sobre fondos oscuros (proyectos, pie de página…) el punto y el círculo pasan a blanco para que se vean
+    var needCheck = true, onDark = false;
+    function isDark(c) {
+      var m = c && c.match(/[\d.]+/g);
+      if (!m || m.length < 3 || (m.length > 3 && +m[3] < .5)) return null;   // transparente: mirar el de detrás
+      return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2] < 110;
+    }
+    function darkUnder(x, y) {
+      for (var el = document.elementFromPoint(x, y); el && el.nodeType === 1; el = el.parentElement) {
+        var d = isDark(getComputedStyle(el).backgroundColor);
+        if (d !== null) return d;
+        if (el.matches('.section, .contact, footer, #proyectos')) {      // las bandas de color van en ::before
+          d = isDark(getComputedStyle(el, '::before').backgroundColor);
+          if (d !== null) return d;
+        }
+      }
+      return false;
+    }
+    window.addEventListener('scroll', function () { needCheck = true; }, { passive: true });
+
     window.addEventListener('pointermove', function (e) {
-      mx = e.clientX; my = e.clientY;
+      mx = e.clientX; my = e.clientY; needCheck = true;
       dot.style.transform = 'translate(' + mx + 'px,' + my + 'px)';
       if (!started) { started = true; rx = gx = mx; ry = gy = my; root.classList.add('has-cursor'); }
     }, { passive: true });
@@ -948,6 +968,11 @@
       gy += (my - gy) * 0.08;
       ring.style.transform = 'translate(' + rx + 'px,' + ry + 'px)';
       glow.style.transform = 'translate(' + gx + 'px,' + gy + 'px)';
+      if (needCheck && started) {
+        needCheck = false;
+        var d = darkUnder(mx, my);
+        if (d !== onDark) { onDark = d; dot.classList.toggle('on-dark', d); ring.classList.toggle('on-dark', d); }
+      }
       requestAnimationFrame(loop);
     })();
 

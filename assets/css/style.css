@@ -1017,8 +1017,8 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .btn-ghost:hover { background: var(--lav); }
 
 /* la cinta pasa a rosa, con puntitos de colores */
-.tape { background: var(--pink); }
-.tape-track span:nth-child(5n+1)::after { background: var(--y); }
+.tape { background: var(--y); }                                   /* cinta del inicio en amarillo */
+.tape-track span:nth-child(5n+1)::after { background: var(--pink); }   /* el cuadradito amarillo pasa a rosa para que se vea */
 .tape-track span:nth-child(5n+2)::after { background: var(--lav); }
 .tape-track span:nth-child(5n+3)::after { background: var(--lime); }
 .tape-track span:nth-child(5n+4)::after { background: var(--coral); }
@@ -1183,3 +1183,11 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
   .case-media img { grid-column: auto; }
   .case-media img.wide, .case-media img.lead { grid-column: 1 / -1; }
 }
+
+/* cursor sobre fondos oscuros (proyectos y pie de página): punto y círculo en blanco */
+.cursor-dot { transition: opacity .3s, background-color .25s; }
+.cursor-dot.on-dark { background: #fff; }
+.cursor-ring.on-dark:not(.view) { border-color: #fff; }
+
+/* separadores de la cinta: el cuadradito de «Ael.» (cuadrado, borde fino de 1px) en vez de puntos redondos */
+.tape-track span::after { border-radius: 0; width: .3em; height: .3em; border: 1px solid var(--ink); }
