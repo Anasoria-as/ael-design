@@ -500,29 +500,34 @@
 
   function viewAbout() {
     var a = SITE.about;
-    var badge = aboutBadge(a);   // la foto va en la acreditación de la cabecera; el texto y la caja del CV, debajo
+    var badge = aboutBadge(a);
+    var head = t(a.title)
+      // «// Sobre mí» pequeño y la frase como titular grande (la palabra entre ** va en lila y cursiva)
+      ? '<div class="about-head-text"><p class="about-kicker"><span aria-hidden="true">//</span>' + esc(ui('about_title')) + '</p>' +
+          '<h1 class="about-title">' + rich(t(a.title)) + '<span class="sq" aria-hidden="true"></span></h1></div>'
+      : '<h1 class="page-title">' + esc(ui('about_title')) + '<span class="sq" aria-hidden="true"></span></h1>';
+    var cv = '<div class="cv-banner"><div><h2>' + esc(ui('cv_title')) + '</h2><p>' + esc(ui('cv_note')) + '</p></div>' + cvButtons() + '</div>';
+    var text = arr(a.paragraphs).map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
+      (t(a.quote) ? '<p class="about-quote">' + esc(t(a.quote)) + '</p>' : '') +
+      (t(a.signature) ? '<p class="about-sign">' + esc(t(a.signature)) + '</p>' : '');
     return '' +
-      // cabecera: «// Sobre mí» pequeño y la frase como titular grande (la palabra entre ** va en rosa y cursiva)
-      (t(a.title)
-        ? '<section class="wrap page-head about-head' + (badge ? ' has-badge' : '') + '"><div class="about-head-text">' +
-            '<p class="about-kicker"><span aria-hidden="true">//</span>' + esc(ui('about_title')) + '</p>' +
-            '<h1 class="about-title">' + rich(t(a.title)) + '<span class="sq" aria-hidden="true"></span></h1>' +
-          '</div>' + badge + '</section>'
-        : '<section class="wrap page-head">' +
-            '<h1 class="page-title">' + esc(ui('about_title')) + '<span class="sq" aria-hidden="true"></span></h1>' +
+      (badge
+        // con foto: a la izquierda el titular y el texto seguidos; a la derecha la acreditación colgada y, debajo, la caja del CV
+        // (en móvil: acreditación, titular y texto, y el CV al final)
+        ? '<section class="section wrap about-main about-hero">' +
+            '<div class="about-body no-photo has-badge">' +
+              '<div class="portrait">' + badge + cv + '</div>' +
+              '<div class="about-text">' + head + text + '</div>' +
+            '</div>' +
+          '</section>'
+        : (t(a.title) ? '<section class="wrap page-head about-head">' + head + '</section>' : '<section class="wrap page-head">' + head + '</section>') +
+          '<section class="section wrap about-main">' +
+            '<div class="about-body no-photo">' +
+              // al lado del texto, la caja para descargar el CV
+              '<div class="portrait">' + cv + '</div>' +
+              '<div class="about-text">' + text + '</div>' +
+            '</div>' +
           '</section>') +
-      '<section class="section wrap about-main">' +
-        '<div class="about-body no-photo">' +
-          // al lado del texto, la caja para descargar el CV
-          '<div class="portrait">' +
-            '<div class="cv-banner"><div><h2>' + esc(ui('cv_title')) + '</h2><p>' + esc(ui('cv_note')) + '</p></div>' + cvButtons() + '</div>' +
-          '</div>' +
-          '<div class="about-text">' + arr(a.paragraphs).map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
-            (t(a.quote) ? '<p class="about-quote">' + esc(t(a.quote)) + '</p>' : '') +
-            (t(a.signature) ? '<p class="about-sign">' + esc(t(a.signature)) + '</p>' : '') +
-          '</div>' +
-        '</div>' +
-      '</section>' +
       '<section class="section wrap" style="padding-top:0">' +
         '<div class="sec-head"><h2 class="h2">' + esc(ui('experience')) + '</h2></div>' +
         '<div class="timeline">' + arr(SITE.experience).map(function (x) {
