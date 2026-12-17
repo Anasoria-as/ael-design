@@ -1008,12 +1008,12 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .hero-name .sq { margin-bottom: 0; }
 /* lo mismo en «human.» (Sobre mí) y «¿Hablamos?.» (pie): el punto apoyado en la línea base, no flotando por encima */
 .about-title .sq, .contact-big .sq { margin-bottom: 0; }
-.role mark { background: var(--lime); }
+.role mark { background: var(--y); }
 .nav a[aria-current="page"]::after { background: var(--coral); }
 .cv-card .cv-btn:nth-child(1) .code { background: var(--lav); }
-.cv-card .cv-btn:nth-child(2) .code { background: var(--coral); }
+.cv-card .cv-btn:nth-child(2) .code { background: var(--y); }
 .cv-card .cv-btn:nth-child(1):hover { background: var(--lav); }
-.cv-card .cv-btn:nth-child(2):hover { background: var(--coral); }
+.cv-card .cv-btn:nth-child(2):hover { background: var(--y); }
 .btn-ghost:hover { background: var(--lav); }
 
 /* la cinta pasa a rosa, con puntitos de colores */
@@ -1075,8 +1075,8 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 }
 
 /* Subrayado «hecho a mano», como el de la primera versión: una franja gruesa en la mitad de abajo
-   del texto que asoma un poco por los lados. Verde lima en «Diseñadora web & UX/UI»;
-   en el email del pie (fondo oscuro) la franja va en lila y las letras en blanco.
+   del texto que asoma un poco por los lados. Amarillo en «Diseñadora web & UX/UI»;
+   el email del pie va sin franja, en blanco.
    (el email va dentro de dos <span>: el enlace es un bloque dentro de una fila flex y la franja tiene que medirse sobre la línea de texto) */
 .contact .mail { background: none; padding: 0; color: #fff; }
 .role mark, .contact .mail > span {
@@ -1084,7 +1084,7 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
   padding: 0 .15em; border-radius: 0;
   -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
-.role mark { --hl: var(--lime); color: inherit; }
+.role mark { --hl: var(--y); color: inherit; }
 .contact .mail > span { background: none; padding: 0; }   /* sin subrayado: letras blancas sobre el fondo oscuro */
 .contact .mail span::selection { color: var(--ink); }
 
@@ -1207,13 +1207,13 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--pink); }
 
 /* selector de idioma ES/EN: el activo en coral */
-.seg:not(.webview-toggle) button[aria-pressed="true"] { background: var(--coral); }
+.seg:not(.webview-toggle) button[aria-pressed="true"] { background: var(--lav); }
 
 /* el cuadradito de «Ael.» siempre con esquinas rectas, como en el logo (antes unos eran rectos y otros redondeados) */
 .strength .slash::before, .skill-row .slash::before, .timeline .tl-item::before, .j-step::before { border-radius: 0; }
 
 /* ---------- Sobre mí: acreditación colgada (lanyard) con la foto: cinta amarilla y tarjeta blanca ---------- */
-.about-hero { padding-top: clamp(2rem, 6vw, 4rem); }
+.about-hero { padding-top: clamp(2rem, 6vw, 4rem); padding-bottom: clamp(2.5rem, 5vw, 3.5rem); }
 /* el titular arriba, sin aire de más (la cinta cuelga a su lado), algo más pequeño, y el texto justo debajo */
 .has-badge .about-head-text { padding-top: clamp(.5rem, 2vw, 1.5rem); margin-bottom: clamp(1rem, 2.5vw, 1.8rem); }
 .has-badge .about-title { font-size: clamp(2.6rem, 7.2vw, 6.6rem); max-width: none; }
@@ -1258,8 +1258,33 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* columna de la derecha: la acreditación y, debajo, la caja «Descarga mi CV», las dos igual de anchas */
 @media (min-width: 821px) {
   .about-body.no-photo.has-badge { grid-template-columns: minmax(0, 1fr) 340px; }
-  .has-badge .portrait { width: 340px; position: static; justify-content: flex-start; gap: clamp(2.5rem, 4vw, 3.5rem); }
+  .has-badge .portrait { width: 340px; position: static; justify-content: flex-start; gap: clamp(1.75rem, 3vw, 2.25rem); }
   .has-badge .cv-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
   .has-badge .cv-btn { justify-content: center; gap: .4rem; padding-inline: .5rem; font-size: .72rem; letter-spacing: .04em; }
 }
 .contact .mail:hover { color: var(--y); }
+
+/* ---------- 17 dic: foto de la acreditación, menú y cajas del CV ---------- */
+/* la foto de la acreditación no hereda los estilos de la antigua foto redonda (.portrait img: cuadrada y recortada) */
+.badge-photo img { aspect-ratio: auto; object-fit: fill; border-radius: 0; }
+
+/* menú: subrayado lila; al pasar por encima sale del centro hacia los dos lados, rápido */
+@media (min-width: 821px) {
+  .nav a:hover { background: none; }
+  .nav a::after {
+    content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .28rem; height: 4px; border-radius: 2px;
+    background: var(--lav); transform: scaleX(0); transform-origin: 50% 50%; transition: transform .22s cubic-bezier(.2, .8, .2, 1);
+  }
+  .nav a[aria-current="page"]::after { background: var(--lav); transform: scaleX(1); }
+  .nav a:hover::after, .nav a:focus-visible::after { transform: scaleX(1); }
+}
+@media (min-width: 821px) and (prefers-reduced-motion: reduce) { .nav a::after { transition: none; } }
+
+/* caja del CV de Sobre mí con los mismos colores que la del inicio: español en lila, inglés en amarillo (también al pasar por encima) */
+.cv-banner .cv-btn:nth-child(1) .code { background: var(--lav); }
+.cv-banner .cv-btn:nth-child(2) .code { background: var(--y); }
+.cv-banner .cv-btn:nth-child(1):hover { background: var(--lav); }
+.cv-banner .cv-btn:nth-child(2):hover { background: var(--y); }
+
+/* Sobre mí: los títulos «Experiencia» y «Herramientas» un poco más pequeños */
+.about-sec .h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); }

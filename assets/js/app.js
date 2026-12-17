@@ -528,7 +528,7 @@
               '<div class="about-text">' + text + '</div>' +
             '</div>' +
           '</section>') +
-      '<section class="section wrap" style="padding-top:0">' +
+      '<section class="section wrap about-sec" style="padding-top:0">' +
         '<div class="sec-head"><h2 class="h2">' + esc(ui('experience')) + '</h2></div>' +
         '<div class="timeline">' + arr(SITE.experience).map(function (x) {
           return '<article class="tl-item"><div class="tl-period">' + esc(x.period) + '<small>' + esc(t(x.place)) + '</small></div>' +
@@ -546,7 +546,7 @@
           }).join('') + '</div></div>' +
         '</div>' +
       '</section>' +
-      '<section class="section wrap" style="padding-top:0">' +
+      '<section class="section wrap about-sec" style="padding-top:0">' +
         '<div class="sec-head"><h2 class="h2">' + esc(ui('skills_title')) + '</h2></div>' + skillsBlock() +
       '</section>' +
       contactSection();
