@@ -690,7 +690,7 @@ singletons:
       required: false
       media_folder: /assets/img
       public_folder: /assets/img
-      hint: Sale redonda en Sobre mí. Si la dejas vacía, no sale ninguna foto.
+      hint: Sale dentro de la acreditación (tarjeta colgada) de Sobre mí. Usa una foto de cuerpo entero con fondo transparente y recortada al borde de la figura. Si la dejas vacía, no sale la tarjeta.
     - name: title
       label: Titular de la página
       widget: object

@@ -1209,3 +1209,42 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 
 /* el cuadradito de «Ael.» siempre con esquinas rectas, como en el logo (antes unos eran rectos y otros redondeados) */
 .strength .slash::before, .skill-row .slash::before, .timeline .tl-item::before, .j-step::before { border-radius: 0; }
+
+/* ---------- Sobre mí: acreditación colgada (lanyard) con la foto ---------- */
+.about-head.has-badge { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: clamp(2rem, 5vw, 4.5rem); align-items: start; }
+/* el titular, a la altura de la tarjeta (la cinta cuelga por encima) */
+.about-head.has-badge .about-head-text { align-self: center; padding-top: 236px; }
+.badge-zone { display: flex; justify-content: center; margin-top: calc(-1 * clamp(2rem, 6vw, 4rem)); padding-right: clamp(0rem, 1.5vw, 1.25rem); }
+.lanyard { display: flex; flex-direction: column; align-items: center; transform-origin: 50% 0; animation: badge-swing 2.6s cubic-bezier(.3, .6, .3, 1) .15s both; }
+@keyframes badge-swing { 0% { transform: rotate(7deg); } 30% { transform: rotate(-4deg); } 55% { transform: rotate(2deg); } 78% { transform: rotate(-.8deg); } 100% { transform: rotate(0); } }
+@media (prefers-reduced-motion: reduce) { .lanyard { animation: none; } }
+.strap { width: 46px; height: 190px; background: var(--y); border-inline: 1.5px solid var(--ink); position: relative; overflow: hidden; }
+.strap .txt { position: absolute; left: 50%; top: 0; transform: translateX(-50%); writing-mode: vertical-rl; font-family: var(--mono); font-size: 12.5px; letter-spacing: .12em; white-space: nowrap; display: flex; align-items: center; gap: 12px; padding-top: 10px; }
+.strap .txt i { display: inline-block; width: 8px; height: 8px; border: 1px solid var(--ink); }
+.clip { width: 64px; height: 46px; background: var(--ink); border-radius: 10px; position: relative; margin-top: -2px; }
+.clip::before { content: ''; position: absolute; left: 50%; top: 13px; transform: translateX(-50%); width: 30px; height: 9px; border-radius: 9px; background: var(--y); border: 1px solid var(--ink); }
+.clip::after { content: ''; position: absolute; left: 50%; bottom: -16px; transform: translateX(-50%); width: 14px; height: 18px; background: var(--ink); border-radius: 0 0 4px 4px; }
+.badge-card { position: relative; margin-top: 10px; width: 340px; background: var(--lav); border: 1.5px solid var(--ink); border-bottom-width: 7px; border-radius: 24px; padding: 32px 22px 18px; }
+.badge-card .slot { position: absolute; left: 50%; top: 11px; transform: translateX(-50%); width: 70px; height: 11px; border-radius: 11px; border: 1.5px solid var(--ink); background: var(--bg); }
+.badge-top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 14px; }
+.badge-logo { font-family: var(--serif); font-size: 30px; line-height: 1; }
+.badge-logo i { display: inline-block; width: 7px; height: 7px; background: var(--y); border: 1px solid var(--ink); margin-left: 2px; }
+.badge-mono { font-family: var(--mono); font-size: 12.5px; letter-spacing: .08em; }
+/* foto sobre blanco: poco aire sobre la cabeza y el taburete cortado justo por debajo de los pies (queda dentro el 73 % de la foto) */
+.badge-photo { --air: 16px; position: relative; height: 420px; border-radius: 16px; border: 1.5px solid var(--ink); background: #fff; overflow: hidden; }
+.badge-photo img { position: absolute; left: 50%; top: var(--air); transform: translateX(-50%); height: calc((100% - var(--air)) / .73); width: auto; max-width: none; }
+.badge-name { font-family: var(--serif); font-size: 38px; line-height: 1; letter-spacing: -.01em; margin: 18px 0 8px; }
+.badge-role { font-size: 17px; margin: 0; }
+.badge-role span { background: linear-gradient(transparent 55%, var(--y) 55%, var(--y) 92%, transparent 92%); }
+.badge-bottom { display: flex; justify-content: space-between; align-items: center; margin-top: 16px; padding-top: 12px; border-top: 1px dashed rgba(27, 27, 31, .5); }
+.badge-code { display: flex; gap: 4px; }
+.badge-code i { width: 12px; height: 12px; border: 1px solid var(--ink); display: block; }
+@media (max-width: 820px) {
+  .about-head.has-badge { grid-template-columns: 1fr; gap: 1.5rem; }
+  .about-head.has-badge .badge-zone { order: -1; padding-right: 0; }
+  .about-head.has-badge .about-head-text { padding-top: 0; }
+  .strap { height: 110px; }
+  .badge-card { width: min(300px, 82vw); padding: 30px 18px 16px; }
+  .badge-photo { height: 360px; }
+  .badge-name { font-size: 32px; }
+}

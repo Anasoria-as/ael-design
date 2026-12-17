@@ -477,24 +477,44 @@
     }).join('') + '</div>';
   }
 
+  // Acreditación colgada (lanyard) con la foto de «Sobre mí»: cinta amarilla, tarjeta lila y foto sobre blanco
+  function aboutBadge(a) {
+    if (!a.photo) return '';
+    var city = (t(SITE.location) || '').split(',')[0];
+    var strap = ['ANA SORIA AEL', 'ANASORIAAEL.COM', 'ANA SORIA AEL', 'ANASORIAAEL.COM'].map(function (w, i) {
+      return w + '<i style="background:var(--' + ['pink', 'lav', 'lime', 'coral'][i] + ')"></i>';
+    }).join(' ');
+    return '<div class="badge-zone"><div class="lanyard">' +
+        '<div class="strap" aria-hidden="true"><div class="txt">' + strap + '</div></div>' +
+        '<div class="clip" aria-hidden="true"></div>' +
+        '<div class="badge-card"><span class="slot" aria-hidden="true"></span>' +
+          '<div class="badge-top"><span class="badge-logo" aria-hidden="true">Ael<i></i></span><span class="badge-mono">ID · 2026</span></div>' +
+          '<div class="badge-photo"><img src="' + esc(a.photo) + '" alt="' + (lang === 'en' ? 'Ana Soria Ael sitting on a stool' : 'Ana Soria Ael sentada en un taburete') + '"></div>' +
+          '<p class="badge-name">' + esc(SITE.name) + '</p>' +
+          '<p class="badge-role"><span>' + esc(t(SITE.hero.role)) + '</span></p>' +
+          '<div class="badge-bottom"><span class="badge-mono">' + esc(city.toUpperCase()) + '</span>' +
+            '<span class="badge-code" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--lav)"></i><i style="background:var(--lime)"></i><i style="background:var(--coral)"></i><i style="background:var(--y)"></i></span></div>' +
+        '</div>' +
+      '</div></div>';
+  }
+
   function viewAbout() {
     var a = SITE.about;
-    // sin foto en el CMS no sale nada: el texto ocupa la columna principal y la caja del CV va al lado
-    var photo = a.photo ? '<img src="' + esc(a.photo) + '" alt="Ana Soria Ael">' : '';
+    var badge = aboutBadge(a);   // la foto va en la acreditación de la cabecera; el texto y la caja del CV, debajo
     return '' +
       // cabecera: «// Sobre mí» pequeño y la frase como titular grande (la palabra entre ** va en rosa y cursiva)
       (t(a.title)
-        ? '<section class="wrap page-head about-head">' +
+        ? '<section class="wrap page-head about-head' + (badge ? ' has-badge' : '') + '"><div class="about-head-text">' +
             '<p class="about-kicker"><span aria-hidden="true">//</span>' + esc(ui('about_title')) + '</p>' +
             '<h1 class="about-title">' + rich(t(a.title)) + '<span class="sq" aria-hidden="true"></span></h1>' +
-          '</section>'
+          '</div>' + badge + '</section>'
         : '<section class="wrap page-head">' +
             '<h1 class="page-title">' + esc(ui('about_title')) + '<span class="sq" aria-hidden="true"></span></h1>' +
           '</section>') +
       '<section class="section wrap about-main">' +
-        '<div class="about-body' + (photo ? '' : ' no-photo') + '">' +
-          // columna izquierda: foto y, debajo, la caja para descargar el CV
-          '<div class="portrait">' + photo +
+        '<div class="about-body no-photo">' +
+          // al lado del texto, la caja para descargar el CV
+          '<div class="portrait">' +
             '<div class="cv-banner"><div><h2>' + esc(ui('cv_title')) + '</h2><p>' + esc(ui('cv_note')) + '</p></div>' + cvButtons() + '</div>' +
           '</div>' +
           '<div class="about-text">' + arr(a.paragraphs).map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
