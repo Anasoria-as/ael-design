@@ -734,6 +734,7 @@
   },
   {
     "slug": "ecommerce-mobiliario",
+    "hidden": true,
     "featured": false,
     "art": "black",
     "art_word": "</>",
@@ -999,6 +1000,7 @@
   },
   {
     "slug": "movida-80",
+    "hidden": true,
     "featured": false,
     "art": "black",
     "art_word": "80s",
