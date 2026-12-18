@@ -845,8 +845,16 @@
   }
   menuBtn.addEventListener('click', function () { if (nav.classList.contains('open')) closeMenu(); else openMenu(); });
   // tocar un enlace, la X del panel o fuera del panel cierra el menú
-  nav.addEventListener('click', function (e) { if (e.target.closest('a') || e.target.closest('.nav-close')) closeMenu(); });
-  document.addEventListener('click', function (e) {
+  nav.addEventListener('click', function (e) {
+    var a = e.target.closest('a');
+    // la sección pulsada se queda en su color mientras baja el panel
+    if (a && a.parentNode === nav) { a.classList.add('is-pressed'); setTimeout(function () { a.classList.remove('is-pressed'); }, 450); }
+    if (a || e.target.closest('.nav-close')) closeMenu();
+  });
+  // sin esto, Safari del iPhone no muestra el estado «pulsado» (:active)
+  document.addEventListener('touchstart', function () {}, { passive: true });
+  // (pointerdown y no click: en el iPhone tocar el fondo oscurecido no genera «click»)
+  document.addEventListener('pointerdown', function (e) {
     if (nav.classList.contains('open') && !e.target.closest('#nav') && !e.target.closest('#menu-btn')) closeMenu();
   });
   window.addEventListener('resize', function () { if (window.innerWidth > 820) closeMenu(); });
