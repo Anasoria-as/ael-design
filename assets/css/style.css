@@ -1288,3 +1288,7 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 
 /* Sobre mí: los títulos «Experiencia» y «Herramientas» un poco más pequeños */
 .about-sec .h2 { font-size: clamp(2.3rem, 5vw, 4.2rem); }
+
+/* titular de Sobre mí: la palabra destacada va en cursiva con el subrayado lila, sin negrita
+   (antes era un <strong> y, al estar dentro del texto, heredaba la negrita de los párrafos) */
+.about-title em { font-style: italic; font-weight: 400; color: var(--ink); background: linear-gradient(transparent 52%, var(--lav) 52%, var(--lav) 88%, transparent 88%); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
