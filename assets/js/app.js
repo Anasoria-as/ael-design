@@ -1063,10 +1063,15 @@
   // Fondo de lo que hay fuera de la página (el rebote al hacer scroll y la franja de abajo del móvil):
   // crema mientras estás en la mitad de arriba y del color del pie cuando llegas abajo, para que no salga una franja clara
   (function () {
-    var root = document.documentElement, ticking = false;
+    var root = document.documentElement, ticking = false, meta = document.querySelector('meta[name="theme-color"]'), last;
     function check() {
       ticking = false;
-      root.classList.toggle('is-bottom', window.scrollY + window.innerHeight / 2 > root.scrollHeight / 2);
+      var bottom = window.scrollY + window.innerHeight / 2 > root.scrollHeight / 2;
+      if (bottom === last) return;
+      last = bottom;
+      root.classList.toggle('is-bottom', bottom);
+      // el color de las barras del navegador del móvil (Safari, Chrome) sigue al de la página: crema arriba, oscuro abajo
+      if (meta) meta.setAttribute('content', bottom ? '#1B1B1F' : '#FBF9F4');
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
     window.addEventListener('scroll', onScroll, { passive: true });

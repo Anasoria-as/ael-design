@@ -1367,3 +1367,5 @@ html { background-color: var(--bg); }
 html.is-bottom { background-color: var(--dark); }
 /* Experiencia: frase de trayectoria dentro de la empresa, en cursiva debajo del nombre */
 .tl-sum { font-style: italic; color: var(--ink); margin-top: .45rem; max-width: 62ch; }
+/* móvil: el pie llega hasta abajo del todo, también por detrás de la barra de inicio del iPhone */
+.footer-in { padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
