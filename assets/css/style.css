@@ -1323,3 +1323,6 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--peach); }
 /* portada: «Ver proyectos» en lila */
 .hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--lav); }
+/* «Descarga mi CV» (portada y Sobre mí): español en melocotón */
+.cv-card .cv-btn:nth-child(1) .code, .cv-card .cv-btn:nth-child(1):hover,
+.cv-banner .cv-btn:nth-child(1) .code, .cv-banner .cv-btn:nth-child(1):hover { background: var(--peach); }
