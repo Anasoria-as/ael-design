@@ -217,7 +217,8 @@ a { color: inherit; text-decoration: none; }
 .nw { white-space: nowrap; }
 .job-top { display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 10px; }
 .job h3 { font-family: var(--serif); font-weight: 400; font-size: 15px; line-height: 1.15; }
-.dates { font-family: var(--mono); font-size: 8.8px; background: var(--y); padding: 2px 5px 1px; justify-self: end; }
+/* fechas con el mismo subrayado «hecho a mano» que el título: franja amarilla en la mitad de abajo */
+.dates { font-family: var(--mono); font-size: 8.8px; background: linear-gradient(transparent 55%, var(--y) 55%, var(--y) 92%, transparent 92%); padding: 0 .3em; justify-self: end; }
 .org { font-size: 10.6px; color: var(--muted); font-weight: 500; margin-top: 2px; }
 .place { font-family: var(--mono); font-size: 8.6px; color: var(--muted); text-align: right; margin-top: 3px; }
 .job ul { list-style: none; margin-top: 7px; display: grid; gap: 4px; }
@@ -228,7 +229,7 @@ a { color: inherit; text-decoration: none; }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 /* tarjetas «pegatina», como las recomendaciones de la web: borde fino que abajo es más grueso */
 .card { border: 1px solid var(--ink); border-bottom-width: 4px; border-radius: 10px; padding: 11px 13px 11px; display: flex; flex-direction: column; }
-.card:nth-child(1) { background: var(--lav); }
+.card:nth-child(1) { background: var(--peach); }
 .card:nth-child(2) { background: var(--pink); }
 .card .tag { font-family: var(--mono); font-size: 8.4px; letter-spacing: .04em; color: #3A3A40; }
 .card h3 { font-family: var(--serif); font-weight: 400; font-size: 15px; line-height: 1.1; margin-top: 3px; }
