@@ -500,9 +500,29 @@
           "en": "Visual direction and printed catalogue"
         },
         "text": {
-          "es": "Llevé la dirección de arte y la maquetación editorial del catálogo impreso de productos de Cashdisplay.",
-          "en": "I led the art direction and editorial layout of Cashdisplay’s printed product catalogue."
-        }
+          "es": "Llevé la dirección de arte y la maquetación editorial del catálogo de productos de Cashdisplay: más de 400 páginas y más de 3.000 referencias, organizadas en 14 capítulos con un color para cada uno. Además de la versión impresa, se publicó como catálogo interactivo para ordenador y móvil, y diseñé el banner con el que se anunció.",
+          "en": "I led the art direction and editorial layout of Cashdisplay’s product catalogue: more than 400 pages and over 3,000 products, organised into 14 chapters, each with its own colour. Besides the printed edition, it was published as an interactive catalogue for desktop and mobile, and I designed the banner that announced it."
+        },
+        "images": [
+          "assets/img/proyectos/cashdisplay-catalogo-portada-abierto.jpg",
+          "assets/img/proyectos/cashdisplay-catalogo-capitulos.jpg",
+          "assets/img/proyectos/cashdisplay-catalogo-doble-pagina.jpg",
+          "assets/img/proyectos/cashdisplay-banner-catalogo.jpg"
+        ]
+      },
+      {
+        "title": {
+          "es": "Instrucciones de montaje",
+          "en": "Assembly instructions"
+        },
+        "text": {
+          "es": "También ilustré las instrucciones de montaje de los productos, como las del pop up Surat. Tuve que buscar la manera de explicar cada paso para que se entendiera bien: numeré los pasos, dibujé a una persona haciendo cada movimiento y amplié en círculos los detalles de las piezas.",
+          "en": "I also illustrated the products’ assembly instructions, like the ones for the Surat pop-up stand. I had to find a way to explain each step clearly: I numbered the steps, drew a person doing each movement and zoomed in on the details of the parts in circles."
+        },
+        "images": [
+          "assets/img/proyectos/cashdisplay-instrucciones-surat-1.jpg",
+          "assets/img/proyectos/cashdisplay-instrucciones-surat-2.jpg"
+        ]
       },
       {
         "title": {
