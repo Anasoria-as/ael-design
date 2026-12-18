@@ -1351,3 +1351,7 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 @media (min-width: 1001px) { .hero-grid .cv-card { justify-self: end; } }
 /* Sobre mí: «PDF · 1 página» con la misma letra y el mismo gris que en la caja del CV de la portada */
 .cv-banner p.mono { font-family: var(--mono); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }
+
+/* juego, al perder: al pasar el ratón «Otra vez» se pone rosa y «¿Jugamos en el mismo equipo?» melocotón */
+.ael-game .ael-game-again:hover { background: var(--pink); color: var(--ink); }
+.ael-game .ael-game-team:hover { background: var(--peach); color: var(--ink); }
