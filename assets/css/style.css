@@ -1331,7 +1331,7 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
    la experiencia empieza tras la biografía con el mismo hueco que hay entre secciones
    (desde 1200 px de ancho; más estrecho, el texto de la experiencia chocaría con la caja del CV) */
 @media (min-width: 1200px) {
-  .about-body.has-badge .portrait { height: 0; overflow: visible; position: relative; z-index: 2; }
+  .about-body.has-badge .portrait { height: 0; overflow: visible; position: relative; top: 0; z-index: 2; }   /* top: 0 anula el «top: 104px» que tenía la caja cuando era sticky */
   /* toda la sección por encima de «Experiencia», para que la caja del CV que asoma sobre ella se pueda pulsar */
   .about-hero { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); position: relative; z-index: 3; }
 }
