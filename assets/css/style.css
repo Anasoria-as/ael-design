@@ -1332,5 +1332,6 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
    (desde 1200 px de ancho; más estrecho, el texto de la experiencia chocaría con la caja del CV) */
 @media (min-width: 1200px) {
   .about-body.has-badge .portrait { height: 0; overflow: visible; position: relative; z-index: 2; }
-  .about-hero { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+  /* toda la sección por encima de «Experiencia», para que la caja del CV que asoma sobre ella se pueda pulsar */
+  .about-hero { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); position: relative; z-index: 3; }
 }
