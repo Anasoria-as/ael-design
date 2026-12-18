@@ -1316,3 +1316,8 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .role mark { --hl: var(--lav); }
 .hero-top .mono.muted { background: var(--peach); }
 .status i { background: var(--pink); }
+/* portada (2.ª vuelta): subrayado del rol en melocotón (en lila costaba leerlo), «Madrid, España» en rosa
+   y «Ver proyectos» en melocotón */
+.role mark { --hl: var(--peach); }
+.hero-top .mono.muted { background: var(--pink); }
+.hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--peach); }
