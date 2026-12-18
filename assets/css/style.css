@@ -1297,3 +1297,7 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* portada: «Sobre mí» con el mismo reborde de pegatina que «Ver proyectos» (borde fino y 6 px abajo) */
 .hero .actions .btn-ghost { border: 1px solid var(--ink); border-bottom-width: 6px; padding-block: 1rem .8rem; }
 .hero .actions .btn-ghost:hover { transform: translateY(2px); border-bottom-width: 4px; }
+
+/* pie: LinkedIn en azul (el CV sigue en lila) · Sobre mí: «creative» subrayado en rosa */
+.contact .contact-links .btn-ghost:nth-child(1) { background: var(--sky); }
+.about-title em { background: linear-gradient(transparent 52%, var(--pink) 52%, var(--pink) 88%, transparent 88%); }
