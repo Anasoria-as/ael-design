@@ -1369,3 +1369,5 @@ html.is-bottom { background-color: var(--dark); }
 .tl-sum { font-style: italic; color: var(--ink); margin-top: .45rem; max-width: 62ch; }
 /* móvil: el pie llega hasta abajo del todo, también por detrás de la barra de inicio del iPhone */
 .footer-in { padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
+/* portada: subrayado de «Directora de Arte & Especialista UX/UI» en amarillo (igual que en la acreditación y la carátula) */
+.role mark { --hl: var(--y); }
