@@ -1357,3 +1357,6 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .ael-game .ael-game-team:hover { background: var(--peach); color: var(--ink); }
 /* «Lo que dicen de mí»: el botón «Ver en LinkedIn» se pone azul al pasar el ratón (antes lila) */
 #recomendaciones .sec-head .btn-ghost:hover { background: var(--sky); color: var(--ink); }
+
+/* portada: «Sobre mí» siempre en amarillo; al pasar el ratón se queda amarillo y solo se hunde (la animación de pegatina) */
+.hero .actions .btn-ghost, .hero .actions .btn-ghost:hover { background: var(--y); color: var(--ink); }
