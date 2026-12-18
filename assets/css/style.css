@@ -1355,3 +1355,5 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* juego, al perder: al pasar el ratón «Otra vez» se pone rosa y «¿Jugamos en el mismo equipo?» melocotón */
 .ael-game .ael-game-again:hover { background: var(--pink); color: var(--ink); }
 .ael-game .ael-game-team:hover { background: var(--peach); color: var(--ink); }
+/* «Lo que dicen de mí»: el botón «Ver en LinkedIn» se pone azul al pasar el ratón (antes lila) */
+#recomendaciones .sec-head .btn-ghost:hover { background: var(--sky); color: var(--ink); }
