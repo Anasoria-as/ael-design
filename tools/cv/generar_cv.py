@@ -58,7 +58,7 @@ CONTENT = {
                    'a alguien con criterio estético que defina el concepto, mantenga la coherencia de marca y corrija '
                    'los errores, y ahí es donde entra mi perfil.',
         'jobs': [{
-            'role': 'Directora de Arte & Diseñadora Gráfica Senior', 'dates': '04/2021 — 07/2026',
+            'role': 'Directora de Arte & Diseñadora Gráfica Senior', 'dates': '2021 — 2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
             'points': [
                 'Diseño completo en Figma de vaukura.com (~400 productos) y rediseño de cashdisplay.com (~3.000) sobre '
@@ -121,7 +121,7 @@ CONTENT = {
                    'eye for aesthetics to define the concept, keep the brand consistent and fix the mistakes, and that’s '
                    'where I come in.',
         'jobs': [{
-            'role': 'Art Director & Senior Graphic Designer', 'dates': '04/2021 — 07/2026',
+            'role': 'Art Director & Senior Graphic Designer', 'dates': '2021 — 2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
             'points': [
                 'Designed vaukura.com (~400 products) end to end in Figma and redesigned cashdisplay.com (~3,000) on '
