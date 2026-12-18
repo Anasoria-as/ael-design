@@ -1371,3 +1371,5 @@ html.is-bottom { background-color: var(--dark); }
 .footer-in { padding-bottom: calc(2rem + env(safe-area-inset-bottom, 0px)); }
 /* portada: subrayado de «Directora de Arte & Especialista UX/UI» en amarillo (igual que en la acreditación y la carátula) */
 .role mark { --hl: var(--y); }
+/* portada: «Sobre mí» en rosa (el amarillo pasa al subrayado del titular) */
+.hero .actions .btn-ghost, .hero .actions .btn-ghost:hover { background: var(--pink); }
