@@ -761,7 +761,7 @@
     mountGame();
 
     // navegación activa
-    document.querySelectorAll('.nav a').forEach(function (a) {
+    document.querySelectorAll('.nav a[data-route]').forEach(function (a) {
       var r = a.getAttribute('data-route');
       var active = (view === 'about' && r === 'sobre-mi') || (view === 'project' && r === 'proyectos') || (view === 'home' && anchor === r);
       if (active) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
@@ -809,6 +809,10 @@
     document.querySelectorAll('[data-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
+    // botones de abajo del panel del menú del móvil: LinkedIn y el CV en el idioma elegido
+    var li = document.getElementById('nav-li'), cv = document.getElementById('nav-cv');
+    if (SITE && li && SITE.linkedin) li.href = SITE.linkedin;
+    if (SITE && cv && SITE.cv) { cv.href = SITE.cv[lang]; cv.innerHTML = 'CV · ' + lang.toUpperCase() + ' <span aria-hidden="true">↓</span>'; }
   }
 
   /* ---------- idioma ---------- */
@@ -824,15 +828,27 @@
   /* ---------- menú móvil ---------- */
   var menuBtn = document.getElementById('menu-btn');
   var nav = document.getElementById('nav');
-  // al abrirlo, el fondo se difumina y se oscurece (clase menu-open en <html>)
-  function closeMenu() { nav.classList.remove('open'); root.classList.remove('menu-open'); menuBtn.setAttribute('aria-expanded', 'false'); }
-  menuBtn.addEventListener('click', function () {
-    var open = nav.classList.toggle('open');
-    root.classList.toggle('menu-open', open);
-    menuBtn.setAttribute('aria-expanded', String(open));
+  // al abrirlo sube un panel desde abajo y el fondo se oscurece (clases menu-open y menu-dim en <html>).
+  // Al cerrarlo, menu-open se quita cuando el panel ya ha bajado, para que no dé un salto.
+  var menuTimer = 0;
+  function openMenu() {
+    clearTimeout(menuTimer);
+    root.classList.add('menu-open', 'menu-dim'); nav.classList.add('open');
+    menuBtn.setAttribute('aria-expanded', 'true');
+  }
+  function closeMenu() {
+    if (!nav.classList.contains('open')) return;
+    nav.classList.remove('open'); root.classList.remove('menu-dim');
+    menuBtn.setAttribute('aria-expanded', 'false');
+    clearTimeout(menuTimer);
+    menuTimer = setTimeout(function () { if (!nav.classList.contains('open')) root.classList.remove('menu-open'); }, 400);
+  }
+  menuBtn.addEventListener('click', function () { if (nav.classList.contains('open')) closeMenu(); else openMenu(); });
+  // tocar un enlace, la X del panel o fuera del panel cierra el menú
+  nav.addEventListener('click', function (e) { if (e.target.closest('a') || e.target.closest('.nav-close')) closeMenu(); });
+  document.addEventListener('click', function (e) {
+    if (nav.classList.contains('open') && !e.target.closest('#nav') && !e.target.closest('#menu-btn')) closeMenu();
   });
-  // tocar un enlace o el fondo difuminado cierra el menú
-  nav.addEventListener('click', function (e) { if (e.target.closest('a') || e.target === nav) closeMenu(); });
   window.addEventListener('resize', function () { if (window.innerWidth > 820) closeMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 
