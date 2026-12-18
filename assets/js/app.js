@@ -1059,6 +1059,19 @@
     fetch('content/site.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }),
     fetch('content/projects.json', { cache: 'no-cache' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
   ]);
+  // Fondo de lo que hay fuera de la página (el rebote al hacer scroll y la franja de abajo del móvil):
+  // crema mientras estás en la mitad de arriba y del color del pie cuando llegas abajo, para que no salga una franja clara
+  (function () {
+    var root = document.documentElement, ticking = false;
+    function check() {
+      ticking = false;
+      root.classList.toggle('is-bottom', window.scrollY + window.innerHeight / 2 > root.scrollHeight / 2);
+    }
+    function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+    check();
+  })();
   if (cached) start(cached, true);
   loading.then(function (res) {
     var fresh = JSON.stringify(res);

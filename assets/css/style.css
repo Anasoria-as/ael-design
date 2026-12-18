@@ -1360,3 +1360,8 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 
 /* portada: «Sobre mí» siempre en amarillo; al pasar el ratón se queda amarillo y solo se hunde (la animación de pegatina) */
 .hero .actions .btn-ghost, .hero .actions .btn-ghost:hover { background: var(--y); color: var(--ink); }
+
+/* lo que se ve fuera de la página (rebote del scroll y franja de abajo en el móvil): crema arriba y,
+   al llegar al final, del mismo color que el pie (la clase is-bottom la pone el JavaScript) */
+html { background-color: var(--bg); }
+html.is-bottom { background-color: var(--dark); }
