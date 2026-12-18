@@ -1457,3 +1457,15 @@ html.menu-open body { overflow: hidden; }
 
 /* Textos de los proyectos con más de un párrafo */
 .case-sec p + p { margin-top: .9em; }
+
+/* Recorrido del cliente (escritorio): las tarjetas de «Lo que cambiamos» empiezan a la misma altura y miden lo mismo,
+   aunque unas tengan menos texto (cada paso comparte las filas de la rejilla con los demás) */
+@media (min-width: 901px) {
+  @supports (grid-template-rows: subgrid) {
+    .journey { row-gap: 0; }
+    .j-step { display: grid; grid-row: span 3; grid-template-rows: subgrid; }
+    .j-step h3 { grid-row: 1; }
+    .j-step .j-need { grid-row: 2; }
+    .j-step .j-change { grid-row: 3; margin-top: 0; }
+  }
+}
