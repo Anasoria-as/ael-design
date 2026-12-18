@@ -388,13 +388,17 @@
     {
       "period": "2021 — 2026",
       "role": {
-        "es": "Directora de Arte & Especialista UX/UI",
-        "en": "Art Director & UX/UI Specialist"
+        "es": "Responsable de Diseño Gráfico y Digital",
+        "en": "Graphic & Digital Design Lead"
       },
       "org": "Vaukura / Cashdisplay · Grupo Herme",
       "place": {
         "es": "Madrid",
         "en": "Madrid"
+      },
+      "summary": {
+        "es": "Empecé en redes sociales, pasé a la web y el e-commerce y terminé llevando el diseño de las dos marcas.",
+        "en": "I started in social media, moved into web and e-commerce, and ended up leading design for both brands."
       },
       "points": {
         "es": [
@@ -402,14 +406,16 @@
           "Mantenimiento y edición directa en WordPress: temas, páginas nuevas, fichas de producto e incidencias resueltas con código.",
           "Dirección de diseño de ambas webs: fotografía y orden de imágenes de producto, banners, newsletters, redes sociales y SEO on-page.",
           "Books fotográficos de mobiliario generados con IA (Gemini) y automatización de tareas repetitivas con Claude, siempre con dirección creativa propia.",
-          "Sistema de nombres y carpetas del equipo de diseño en el servidor compartido."
+          "Sistema de nombres y carpetas del equipo de diseño en el servidor compartido.",
+          "Coordinación del equipo de diseño (hasta 4 personas): reparto y revisión de las tareas."
         ],
         "en": [
           "Full Figma design of vaukura.com (~400 products) and a redesign of cashdisplay.com on top of the development agency’s version, coordinating the build with external teams.",
           "Hands-on WordPress maintenance: themes, new pages, product listings and code-level fixes.",
           "Design lead for both sites: product photography and image order, banners, newsletters, social media and on-page SEO.",
           "AI-generated furniture photo books (Gemini) and automation of repetitive tasks with Claude, always under my own creative direction.",
-          "Naming and folder system for the design team on the shared server."
+          "Naming and folder system for the design team on the shared server.",
+          "Coordinated the design team (up to 4 people): assigning and reviewing tasks."
         ]
       }
     },

@@ -54,12 +54,12 @@ CONTENT = {
                    'e-commerce y, en los últimos años, diseño web y UX/UI. '
                    'Diseño interfaces en Figma, de la estructura al prototipo, para que sean bonitas pero sobre todo '
                    'fáciles de usar, y sé maquetarlas con HTML, CSS y JavaScript. Mi base es '
-                   'la dirección de arte y la identidad visual: la IA generativa produce material rápido, pero necesita '
-                   'a alguien con criterio estético que defina el concepto, mantenga la coherencia de marca y corrija '
-                   'los errores, y ahí es donde entra mi perfil.',
+                   'la dirección de arte y la identidad visual: la IA generativa produce rápido, pero necesita criterio '
+                   'estético para definir el concepto, mantener la coherencia de marca y corregir errores, y ahí entra mi perfil.',
         'jobs': [{
-            'role': 'Directora de Arte & Especialista UX/UI', 'dates': '2021 — 2026',
+            'role': 'Responsable de Diseño Gráfico y Digital', 'dates': '2021 — 2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
+            'summary': 'De redes sociales a la web y el e-commerce, hasta llevar el diseño de las dos marcas.',
             'points': [
                 'Diseño completo en Figma de vaukura.com (~400 productos) y rediseño de cashdisplay.com (~3.000) sobre '
                 'la versión de la agencia de desarrollo, coordinando la implementación con equipos externos.',
@@ -68,7 +68,7 @@ CONTENT = {
                 'de edición propio, ambientes con IA generativa (Nano Banana), banners, newsletters, redes y SEO on-page.',
                 'Gráfica para ferias y eventos: visual del stand, gran formato (roll-ups, pop-ups, expositores), '
                 'preimpresión, presupuestos y organización del montaje.',
-                'Flujos de trabajo para agilizar el día a día del equipo y automatización de tareas con IA.',
+                'Coordinación de un equipo de diseño de hasta 4 personas: reparto y revisión de tareas.',
             ]}, {
             'role': 'Diseñadora Gráfica Junior', 'dates': '2020',
             'org': 'Hawork Studio', 'place': 'Madrid',
@@ -116,12 +116,12 @@ CONTENT = {
                    'e-commerce and, in recent years, web and UX/UI design. '
                    'I design interfaces in Figma, from structure to prototype, so they look good but above all are easy '
                    'to use, and I can build them with HTML, CSS and JavaScript. My background is '
-                   'art direction and visual identity: generative AI produces material fast, but it needs someone with an '
-                   'eye for aesthetics to define the concept, keep the brand consistent and fix the mistakes, and that’s '
-                   'where I come in.',
+                   'art direction and visual identity: generative AI is fast, but it needs an eye for aesthetics to define '
+                   'the concept, keep the brand consistent and fix mistakes, and that’s where I come in.',
         'jobs': [{
-            'role': 'Art Director & UX/UI Specialist', 'dates': '2021 — 2026',
+            'role': 'Graphic & Digital Design Lead', 'dates': '2021 — 2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
+            'summary': 'From social media to web and e-commerce, and on to leading design for both brands.',
             'points': [
                 'Designed vaukura.com (~400 products) end to end in Figma and redesigned cashdisplay.com (~3,000) on '
                 'top of the development agency’s version, coordinating the build with external teams.',
@@ -130,7 +130,7 @@ CONTENT = {
                 'method, generative AI room scenes (Nano Banana), banners, newsletters, social media and on-page SEO.',
                 'Trade fair and event graphics: stand visuals, large format (roll-ups, pop-ups, displays), prepress, '
                 'budgets and set-up planning.',
-                'Information-heavy workflows to speed up the team’s day-to-day, and automation with AI.',
+                'Coordinated a design team of up to 4 people: assigning and reviewing tasks.',
             ]}, {
             'role': 'Junior Graphic Designer', 'dates': '2020',
             'org': 'Hawork Studio', 'place': 'Madrid',
@@ -213,6 +213,8 @@ a { color: inherit; text-decoration: none; }
 .sec-h h2 { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: -.005em; }
 .profile { font-size: 11.4px; line-height: 1.6; }
 .nw { white-space: nowrap; }
+/* trayectoria dentro de la empresa, en una línea debajo de la empresa */
+.sum { font-size: 10.6px; line-height: 1.45; font-style: italic; margin-top: 3px; }
 .job-top { display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 10px; }
 .job h3 { font-family: var(--serif); font-weight: 400; font-size: 15px; line-height: 1.15; }
 /* fechas con el mismo subrayado «hecho a mano» que el título: franja amarilla en la mitad de abajo */
@@ -221,7 +223,7 @@ a { color: inherit; text-decoration: none; }
 .place { font-family: var(--mono); font-size: 8.6px; color: var(--muted); text-align: right; margin-top: 3px; }
 .job ul { list-style: none; margin-top: 7px; display: grid; gap: 4px; }
 .job li { position: relative; padding-left: 14px; font-size: 11px; line-height: 1.52; }
-.job + .job { margin-top: 9px; }
+.job + .job { margin-top: 7px; }
 .job + .job ul { margin-top: 4px; }
 .job li::before { content: ''; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; background: var(--peach); box-shadow: inset 0 0 0 1px var(--ink); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
@@ -257,6 +259,7 @@ def build(lang, photo=None):
     jobs = ''.join(
         f'<div class="job"><div class="job-top"><h3>{e(j["role"])}</h3><span class="dates">{e(j["dates"])}</span>'
         f'<span class="org">{e(j["org"])}</span><span class="place">{e(j["place"])}</span></div>'
+        + (f'<p class="sum">{e(j["summary"])}</p>' if j.get('summary') else '') +
         '<ul>' + ''.join(f'<li>{tx(p)}</li>' for p in j['points']) + '</ul></div>' for j in c['jobs'])
     # resto de proyectos de la web, en una línea: «Más en mi portfolio: ■ Eventos… ■ Coches… ■ IA…»
     more = ''

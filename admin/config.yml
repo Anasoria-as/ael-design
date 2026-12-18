@@ -794,6 +794,21 @@ singletons:
         label: English
         widget: string
         required: false
+    - name: summary
+      label: Trayectoria (opcional)
+      widget: object
+      required: false
+      collapsed: false
+      hint: Una frase sobre cómo evolucionó tu puesto en esa empresa. Sale en cursiva debajo del nombre de la empresa.
+      fields:
+      - name: es
+        label: Español
+        widget: text
+        required: false
+      - name: en
+        label: English
+        widget: text
+        required: false
     - name: points
       label: Funciones
       widget: object

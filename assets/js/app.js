@@ -534,6 +534,7 @@
         '<div class="timeline">' + arr(SITE.experience).map(function (x) {
           return '<article class="tl-item"><div class="tl-period">' + esc(x.period) + '<small>' + esc(t(x.place)) + '</small></div>' +
             '<div><h3 class="tl-role">' + esc(t(x.role)) + '</h3><p class="tl-org">' + esc(x.org) + '</p>' +
+            (t(x.summary) ? '<p class="tl-sum">' + esc(t(x.summary)) + '</p>' : '') +   // trayectoria dentro de la empresa (opcional)
             '<ul class="bullets">' + arr(x.points).map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul></div></article>';
         }).join('') + '</div>' +
       '</section>' +
