@@ -215,7 +215,7 @@
   });
 
   function Runner(el, T) {
-    var C = { ink: '#1B1B1F', line: '#3A3A42', text: '#F4F3EF', muted: '#A9AAB0', y: '#FFF480', lav: '#A5A1FF', pink: '#FAADD6', coral: '#FFACAA', lime: '#DBFF9C' };
+    var C = { ink: '#1B1B1F', line: '#3A3A42', text: '#F4F3EF', muted: '#A9AAB0', y: '#FFF480', lav: '#A5A1FF', pink: '#FAADD6', coral: '#FFC48C', lime: '#91E8F3' };   // coral = melocotón y lime = azul (dic 2026)
     var PASTEL = [C.y, C.lav, C.pink, C.coral, C.lime], OBST_C = [C.pink, C.lav, C.coral, C.y, C.lime, C.lav, C.coral];
     var MONO = '"DM Mono", ui-monospace, Menlo, monospace', SERIF = '"DM Serif Display", Georgia, serif';
     var canvas = el.querySelector('canvas'), ctx = canvas.getContext('2d');
@@ -482,7 +482,7 @@
     if (!a.photo) return '';
     var city = (t(SITE.location) || '').split(',')[0];
     var strap = ['ANA SORIA AEL', 'ANASORIAAEL.COM', 'ANA SORIA AEL', 'ANASORIAAEL.COM'].map(function (w, i) {
-      return w + '<i style="background:var(--' + ['pink', 'lav', 'lime', 'coral'][i] + ')"></i>';
+      return w + '<i style="background:var(--' + ['pink', 'lav', 'sky', 'peach'][i] + ')"></i>';
     }).join(' ');
     return '<div class="badge-zone"><div class="lanyard">' +
         '<div class="strap" aria-hidden="true"><div class="txt">' + strap + '</div></div>' +
@@ -494,7 +494,7 @@
           // las dos últimas palabras juntas, para que no se quede «UX/UI» sola en otra línea
           '<p class="badge-role"><span>' + esc(t(SITE.hero.role)).replace(/ (\S+)$/, '\u00a0$1') + '</span></p>' +
           '<div class="badge-bottom"><span class="badge-mono">' + esc(city.toUpperCase()) + '</span>' +
-            '<span class="badge-code" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--lav)"></i><i style="background:var(--lime)"></i><i style="background:var(--coral)"></i><i style="background:var(--y)"></i></span></div>' +
+            '<span class="badge-code" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--lav)"></i><i style="background:var(--sky)"></i><i style="background:var(--peach)"></i><i style="background:var(--y)"></i></span></div>' +
         '</div>' +
       '</div></div>';
   }

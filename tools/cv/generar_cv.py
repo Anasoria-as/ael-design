@@ -163,11 +163,11 @@ CONTENT = {
 
 CSS = """
 /* Mismo estilo que anasoriaael.com: DM Serif Display (titulares), Inter (texto), DM Mono (etiquetas),
-   barra lateral oscura y los pasteles de la web (amarillo, lila, rosa y coral; en el CV, sin verde). */
+   barra lateral oscura y los pasteles de la web (amarillo, lila, rosa, azul y melocotón; dic 2026, sin coral ni verde). */
 @page { size: 210mm 297mm; margin: 0; }   /* la hoja mide exactamente lo mismo que el diseño (sin línea blanca) */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --ink: #1B1B1F; --muted: #5F6166; --side: #1B1B1F; --side-ink: #F4F3EF; --side-muted: #A9AAB0; --line: #D9D9D4;
-        --y: #FFF480; --lav: #A5A1FF; --pink: #FAADD6; --coral: #FFACAA; --lime: #DBFF9C; --cream: #FBF9F4;
+        --y: #FFF480; --lav: #A5A1FF; --pink: #FAADD6; --peach: #FFC48C; --sky: #91E8F3; --cream: #FBF9F4;
         --serif: 'DM Serif Display', Georgia, serif; --sans: 'Inter', Arial, sans-serif; --mono: 'DM Mono', 'DejaVu Sans Mono', monospace; }
 html, body { width: 210mm; height: 297mm; }
 body { font-family: var(--sans); color: var(--ink); background: #fff; -webkit-print-color-adjust: exact; print-color-adjust: exact; -webkit-font-smoothing: antialiased; }
@@ -186,8 +186,8 @@ a { color: inherit; text-decoration: none; }
 .group { font-family: var(--mono); font-size: 8.2px; letter-spacing: .06em; text-transform: uppercase; line-height: 1.2; color: var(--side-muted); margin: 9px 0 5px; display: flex; align-items: center; gap: 5px; }
 .group::before { content: ''; width: 7px; height: 7px; background: var(--y); flex: none; }
 .group:nth-of-type(5n+2)::before { background: var(--lav); }
-.group:nth-of-type(5n+3)::before { background: var(--coral); }
-.group:nth-of-type(5n+4)::before { background: var(--coral); }
+.group:nth-of-type(5n+3)::before { background: var(--peach); }
+.group:nth-of-type(5n+4)::before { background: var(--sky); }
 .group:nth-of-type(5n)::before { background: var(--pink); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 3px; }
 .chip { font-size: 8.5px; line-height: 1; padding: 4px 6.5px 3.5px; border: 1px solid rgba(244,243,239,.38); border-radius: 999px; white-space: nowrap; }
@@ -224,7 +224,7 @@ a { color: inherit; text-decoration: none; }
 .job li { position: relative; padding-left: 14px; font-size: 11px; line-height: 1.52; }
 .job + .job { margin-top: 9px; }
 .job + .job ul { margin-top: 4px; }
-.job li::before { content: ''; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; background: var(--coral); box-shadow: inset 0 0 0 1px var(--ink); }
+.job li::before { content: ''; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; background: var(--peach); box-shadow: inset 0 0 0 1px var(--ink); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 /* tarjetas «pegatina», como las recomendaciones de la web: borde fino que abajo es más grueso */
 .card { border: 1px solid var(--ink); border-bottom-width: 4px; border-radius: 10px; padding: 11px 13px 11px; display: flex; flex-direction: column; }
@@ -285,7 +285,7 @@ def build(lang, photo=None):
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--y)"></span><h2>{e(h['profile'])}</h2></div><p class="profile">{tx(c['profile'])}</p></section>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lav)"></span><h2>{e(h['experience'])}</h2></div>{jobs}</section>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--pink)"></span><h2>{e(h['projects'])}</h2></div><div class="cards">{cards}</div></section>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--coral)"></span><h2>{e(h['education'])}</h2></div><div class="edu">{edu}</div></section>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--sky)"></span><h2>{e(h['education'])}</h2></div><div class="edu">{edu}</div></section>
 </main>
 </div></body></html>"""
 
