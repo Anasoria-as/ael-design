@@ -82,14 +82,13 @@ CONTENT = {
             ]}],
         'projects': [
             {'tag': 'P/01 · Diseño web · Figma', 'title': 'Web e-commerce de Vaukura',
-             'text': 'Diseño completo en Figma de la tienda online: estructura, navegación e interfaz. Es la web '
-                     'publicada hoy, desarrollada a partir de mi diseño.',
+             'text': 'Tienda online diseñada entera en Figma; es la que está publicada hoy.',
              'chips': ['Figma', 'UX/UI', 'E-commerce'], 'url': 'anasoriaael.com/proyectos/vaukura/'},
             {'tag': 'P/02 · Rediseño web · B2B', 'title': 'Web de Cashdisplay',
-             'text': 'Refresh de marca y rediseño de la tienda online de soportes publicitarios: un catálogo '
-                     'técnico de unos 3.000 productos para empresas.',
+             'text': 'Refresh de marca y rediseño de una tienda B2B con unos 3.000 productos.',
              'chips': ['UX/UI', 'Rediseño', 'E-commerce B2B'], 'url': 'anasoriaael.com/proyectos/cashdisplay/'},
         ],
+        'more': ('Más en mi portfolio', ['Eventos y gran formato', 'Coches para eventos', 'IA generativa']),
         'education': [
             ('2024 — 2025', 'Máster en Programación para Creativos', 'LABASAD'),
             ('2018 — 2020', 'CFGS Diseño y Edición de Publicaciones Impresas y Multimedia', 'IES Puerta Bonita'),
@@ -145,14 +144,13 @@ CONTENT = {
             ]}],
         'projects': [
             {'tag': 'P/01 · Web design · Figma', 'title': 'Vaukura e-commerce website',
-             'text': 'Full Figma design of the online store: structure, navigation and interface. It is the live '
-                     'website today, built from my design.',
+             'text': 'Online store designed end to end in Figma (structure, navigation, interface), now live.',
              'chips': ['Figma', 'UX/UI', 'E-commerce'], 'url': 'anasoriaael.com/proyectos/vaukura/'},
             {'tag': 'P/02 · Web redesign · B2B', 'title': 'Cashdisplay website',
-             'text': 'Brand refresh and redesign of the online store for advertising displays: a technical '
-                     'catalogue of around 3,000 products for businesses.',
+             'text': 'Brand refresh and redesign of a B2B store with around 3,000 products.',
              'chips': ['UX/UI', 'Redesign', 'B2B e-commerce'], 'url': 'anasoriaael.com/proyectos/cashdisplay/'},
         ],
+        'more': ('More in my portfolio', ['Events, trade fairs & large format', 'Cars for events', 'Generative AI']),
         'education': [
             ('2024 — 2025', 'Master’s in Creative Programming', 'LABASAD'),
             ('2018 — 2020', 'Higher Diploma in Print & Multimedia Publishing Design', 'IES Puerta Bonita'),
@@ -237,6 +235,10 @@ a { color: inherit; text-decoration: none; }
 .card .chips { margin-top: 8px; gap: 4px; }
 .card .chip { border-color: rgba(27,27,31,.4); color: var(--ink); background: rgba(255,255,255,.35); font-size: 8.4px; padding: 4px 7px 3.5px; }
 .card .link { font-family: var(--mono); font-size: 7.4px; letter-spacing: -.01em; margin-top: auto; padding-top: 9px; text-decoration: underline; text-underline-offset: 2px; word-break: break-all; }
+.more { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin-top: 9px; font-size: 10.2px; line-height: 1.4; }
+.more-l { font-family: var(--mono); font-size: 8.4px; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); }
+.more-i { display: inline-flex; align-items: center; gap: 5px; color: inherit; text-decoration: none; }
+.more-i i { width: 7px; height: 7px; border: 1px solid var(--ink); display: inline-block; }
 .edu { display: grid; gap: 10px; }
 .edu div { display: grid; grid-template-columns: 96px 1fr; align-items: baseline; }
 .edu .y { font-family: var(--mono); font-size: 8.8px; color: var(--muted); }
@@ -256,6 +258,13 @@ def build(lang, photo=None):
         f'<div class="job"><div class="job-top"><h3>{e(j["role"])}</h3><span class="dates">{e(j["dates"])}</span>'
         f'<span class="org">{e(j["org"])}</span><span class="place">{e(j["place"])}</span></div>'
         '<ul>' + ''.join(f'<li>{tx(p)}</li>' for p in j['points']) + '</ul></div>' for j in c['jobs'])
+    # resto de proyectos de la web, en una línea: «Más en mi portfolio: ■ Eventos… ■ Coches… ■ IA…»
+    more = ''
+    if c.get('more'):
+        lab, items = c['more']
+        more = (f'<p class="more"><span class="more-l">{e(lab)}</span>' +
+                ''.join(f'<a class="more-i" href="https://anasoriaael.com/proyectos/{slug}/"><i style="background:var(--{col})"></i>{e(it)}</a>'
+                        for it, col, slug in zip(items, ['peach', 'sky', 'pink'], ['eventos-ferias', 'coches-eventos', 'books-ia'])) + '</p>')
     cards = ''.join(
         f'<div class="card"><span class="tag">{e(p["tag"])}</span><h3>{e(p["title"])}</h3><p>{tx(p["text"])}</p>'
         '<div class="chips">' + ''.join(f'<span class="chip">{e(x)}</span>' for x in p['chips']) + '</div>'
@@ -285,7 +294,7 @@ def build(lang, photo=None):
   <div class="headline"><span class="role"><span>{e(c['role'])}</span></span><span class="badge">{e(c['chip'])}</span></div>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--y)"></span><h2>{e(h['profile'])}</h2></div><p class="profile">{tx(c['profile'])}</p></section>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lav)"></span><h2>{e(h['experience'])}</h2></div>{jobs}</section>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--pink)"></span><h2>{e(h['projects'])}</h2></div><div class="cards">{cards}</div></section>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--pink)"></span><h2>{e(h['projects'])}</h2></div><div class="cards">{cards}</div>{more}</section>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--sky)"></span><h2>{e(h['education'])}</h2></div><div class="edu">{edu}</div></section>
 </main>
 </div></body></html>"""
