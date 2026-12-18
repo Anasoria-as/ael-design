@@ -1377,3 +1377,6 @@ html.is-bottom { background-color: var(--dark); }
 /* prueba: todo lo que queda fuera de la página (arriba y abajo, rebote del scroll y barras del móvil) en el gris oscuro del pie;
    el contenido sigue en crema porque el body tiene su propio fondo */
 html, html.is-bottom { background-color: var(--dark); }
+/* Safari en iOS 26 colorea las barras y lo que asoma al hacer scroll con el color de fondo del body (no del html):
+   el body tiene color de fondo gris oscuro, pero se pinta en crema con una imagen de fondo lisa, así la web se ve igual */
+body { background-color: var(--dark); background-image: linear-gradient(var(--bg), var(--bg)); }
