@@ -1373,3 +1373,7 @@ html.is-bottom { background-color: var(--dark); }
 .role mark { --hl: var(--y); }
 /* portada: «Sobre mí» en rosa (el amarillo pasa al subrayado del titular) */
 .hero .actions .btn-ghost, .hero .actions .btn-ghost:hover { background: var(--pink); }
+
+/* prueba: todo lo que queda fuera de la página (arriba y abajo, rebote del scroll y barras del móvil) en el gris oscuro del pie;
+   el contenido sigue en crema porque el body tiene su propio fondo */
+html, html.is-bottom { background-color: var(--dark); }

@@ -1071,7 +1071,7 @@
       last = bottom;
       root.classList.toggle('is-bottom', bottom);
       // el color de las barras del navegador del móvil (Safari, Chrome) sigue al de la página: crema arriba, oscuro abajo
-      if (meta) meta.setAttribute('content', bottom ? '#1B1B1F' : '#FBF9F4');
+      if (meta) meta.setAttribute('content', '#1B1B1F');   // prueba: barras del navegador siempre en gris oscuro, arriba y abajo
     }
     function onScroll() { if (!ticking) { ticking = true; requestAnimationFrame(check); } }
     window.addEventListener('scroll', onScroll, { passive: true });
