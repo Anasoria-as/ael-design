@@ -115,16 +115,16 @@
   },
   "hero": {
     "role": {
-      "es": "Diseñadora web & UX/UI",
-      "en": "Web & UX/UI Designer"
+      "es": "Directora de Arte & Especialista UX/UI",
+      "en": "Art Director & UX/UI Specialist"
     },
     "status": {
       "es": "Abierta a nuevas oportunidades",
       "en": "Open to new opportunities"
     },
     "intro": {
-      "es": "Diseño webs y experiencias digitales en Figma, y sé llevarlas a código. Detrás, seis años de diseño gráfico, branding y e-commerce, con la IA como herramienta y no como piloto automático.",
-      "en": "I design websites and digital experiences in Figma, and I know how to build them in code. Behind that, six years of graphic design, branding and e-commerce, with AI as a tool, not an autopilot."
+      "es": "Diseño webs y experiencias digitales en Figma, y sé llevarlas a código. Detrás, más de 6 años de experiencia en diseño: dirección de arte, branding y e-commerce, con la IA como herramienta y no como piloto automático.",
+      "en": "I design websites and digital experiences in Figma, and I know how to build them in code. Behind that, more than 6 years of experience in design: art direction, branding and e-commerce, with AI as a tool, not an autopilot."
     }
   },
   "marquee": [
@@ -146,11 +146,11 @@
     },
     "value": {
       "es": "+6 años",
-      "en": "+6 years"
+      "en": "6+ years"
     },
     "text": {
-      "es": "En diseño gráfico, branding y e-commerce",
-      "en": "In graphic design, branding and e-commerce"
+      "es": "En diseño: dirección de arte, branding, e-commerce y UX/UI",
+      "en": "In design: art direction, branding, e-commerce and UX/UI"
     }
   },
   "strengths": [
@@ -368,13 +368,13 @@
     "paragraphs": {
       "es": [
         "Puede que parezca que voy a **contracorriente**: mientras muchos diseñadores se alejan del código, yo me apunté a un máster de programación y acabé enamorándome de **crear webs**.",
-        "Soy Ana y llevo **seis años** en el mundo del diseño gráfico, en estudio y dentro de empresa, dando forma a **marcas y tiendas online**.",
+        "Soy Ana y llevo **más de 6 años** de experiencia en diseño, en estudio y dentro de empresa, dando forma a **marcas y tiendas online**.",
         "Mi especialidad son los proyectos de **branding e identidad visual**, aunque también trabajo en **diseño gráfico** y **dirección de arte**. Desde el Máster en Programación para Creativos de LABASAD me he centrado en el **diseño UX/UI**: me muevo entre el diseño y el código, diseño en Figma y lo llevo a código.",
         "He trabajado en tiendas online con **cientos de productos** y en proyectos pequeños que empezaban **desde cero**, siempre con la misma idea:"
       ],
       "en": [
         "It may look like I’m going **against the current**: while many designers move away from code, I signed up for a programming master’s and ended up falling in love with **building websites**.",
-        "I’m Ana and I’ve spent **six years** in graphic design, in a studio and in-house, shaping **brands and online stores**.",
+        "I’m Ana and I have **more than 6 years** of experience in design, in a studio and in-house, shaping **brands and online stores**.",
         "My specialty is **branding and visual identity**, though I also work on **graphic design** and **art direction**. Since LABASAD’s Master’s in Creative Programming I’ve focused on **UX/UI design**: I work between design and code, designing in Figma and taking it to code.",
         "I’ve worked on online stores with **hundreds of products** and on small projects that started **from scratch**, always with the same idea:"
       ]

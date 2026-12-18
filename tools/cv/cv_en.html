@@ -1,8 +1,8 @@
-<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ana Soria Ael · Web &amp; UX/UI Designer</title>
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><title>Ana Soria Ael · Art Director &amp; UX/UI Specialist</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display&family=Inter:wght@400;500;600&display=swap">
 <style>
 /* Mismo estilo que anasoriaael.com: DM Serif Display (titulares), Inter (texto), DM Mono (etiquetas),
-   barra lateral oscura y los pasteles de la web (amarillo, lila, rosa, coral y lima). */
+   barra lateral oscura y los pasteles de la web (amarillo, lila, rosa y coral; en el CV, sin verde). */
 @page { size: 210mm 297mm; margin: 0; }   /* la hoja mide exactamente lo mismo que el diseño (sin línea blanca) */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --ink: #1B1B1F; --muted: #5F6166; --side: #1B1B1F; --side-ink: #F4F3EF; --side-muted: #A9AAB0; --line: #D9D9D4;
@@ -26,7 +26,7 @@ a { color: inherit; text-decoration: none; }
 .group::before { content: ''; width: 7px; height: 7px; background: var(--y); flex: none; }
 .group:nth-of-type(5n+2)::before { background: var(--lav); }
 .group:nth-of-type(5n+3)::before { background: var(--coral); }
-.group:nth-of-type(5n+4)::before { background: var(--lime); }
+.group:nth-of-type(5n+4)::before { background: var(--coral); }
 .group:nth-of-type(5n)::before { background: var(--pink); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 3px; }
 .chip { font-size: 8.5px; line-height: 1; padding: 4px 6.5px 3.5px; border: 1px solid rgba(244,243,239,.38); border-radius: 999px; white-space: nowrap; }
@@ -44,12 +44,11 @@ a { color: inherit; text-decoration: none; }
 .name span { display: flex; align-items: flex-end; gap: 3px; }
 .name i { display: block; width: 8px; height: 8px; background: var(--y); box-shadow: inset 0 0 0 1px var(--ink); margin-bottom: 5px; }
 .headline { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
-/* rotulador lima detrás del rol, con esquinas rectas como en la web (bloque sólido: se ve igual en cualquier visor de PDF) */
 .role { font-size: 15.4px; font-weight: 600; letter-spacing: -.02em; }
-/* subrayado «hecho a mano» como en la web: franja lima en la mitad de abajo del texto que asoma por los lados */
-.role span { background: linear-gradient(transparent 55%, var(--lime) 55%, var(--lime) 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.badge { font-family: var(--mono); font-size: 9.2px; letter-spacing: .06em; text-transform: uppercase; background: var(--lav); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px 3px; transform: rotate(-3deg); }
-.sec { margin-top: 21px; }
+/* subrayado «hecho a mano» como en la web: franja amarilla en la mitad de abajo del texto que asoma por los lados */
+.role span { background: linear-gradient(transparent 55%, var(--y) 55%, var(--y) 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.badge { font-family: var(--mono); font-size: 9.2px; letter-spacing: .06em; text-transform: uppercase; background: var(--lav); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px 3px; white-space: nowrap; }   /* recta */
+.sec { margin-top: 18px; }
 .sec-h { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
 .sq { width: 11px; height: 11px; border: 1px solid var(--ink); border-radius: 0; flex: none; }   /* recto, como el punto de «Ael.» */
 .sec-h h2 { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: -.005em; }
@@ -62,12 +61,14 @@ a { color: inherit; text-decoration: none; }
 .place { font-family: var(--mono); font-size: 8.6px; color: var(--muted); text-align: right; margin-top: 3px; }
 .job ul { list-style: none; margin-top: 7px; display: grid; gap: 4px; }
 .job li { position: relative; padding-left: 14px; font-size: 11px; line-height: 1.52; }
+.job + .job { margin-top: 9px; }
+.job + .job ul { margin-top: 4px; }
 .job li::before { content: ''; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; background: var(--coral); box-shadow: inset 0 0 0 1px var(--ink); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 /* tarjetas «pegatina», como las recomendaciones de la web: borde fino que abajo es más grueso */
 .card { border: 1px solid var(--ink); border-bottom-width: 4px; border-radius: 10px; padding: 11px 13px 11px; display: flex; flex-direction: column; }
 .card:nth-child(1) { background: var(--lav); }
-.card:nth-child(2) { background: var(--lime); }
+.card:nth-child(2) { background: var(--pink); }
 .card .tag { font-family: var(--mono); font-size: 8.4px; letter-spacing: .04em; color: #3A3A40; }
 .card h3 { font-family: var(--serif); font-weight: 400; font-size: 15px; line-height: 1.1; margin-top: 3px; }
 .card p { font-size: 10.3px; line-height: 1.5; margin-top: 4px; }
@@ -98,10 +99,10 @@ a { color: inherit; text-decoration: none; }
 </aside>
 <main class="main">
   <h1 class="name"><span>Ana Soria</span><span>Ael<i></i></span></h1>
-  <div class="headline"><span class="role"><span>Web &amp; UX/UI Designer</span></span><span class="badge">+6 years</span></div>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--y)"></span><h2>Profile</h2></div><p class="profile">Web and UX/UI designer with six years of experience in graphic design, branding and <span class="nw">e-commerce</span>. I design interfaces in Figma, from structure to prototype, so they look good but above all are easy to use, and I can build them with HTML, CSS (Flexbox, Grid, responsive) and JavaScript. I come from art direction and visual identity: generative AI produces material fast, but it needs someone with an eye for aesthetics to define the concept, keep the brand consistent and fix the mistakes, and that’s where I come in. I also bring AI into workflows, both in how the team is organized and in the design process, so designers can move faster without losing quality.</p></section>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lav)"></span><h2>Experience</h2></div><div class="job"><div class="job-top"><h3>Art Director &amp; Senior Graphic Designer</h3><span class="dates">04/2021 — 07/2026</span><span class="org">Vaukura / Cashdisplay · Grupo Herme</span><span class="place">Madrid</span></div><ul><li>Designed vaukura.com (~400 products) end to end in Figma and redesigned cashdisplay.com (~3,000) on top of the development agency’s version, coordinating the build with external teams.</li><li>Hands-on WordPress maintenance and edits: theme customization, new pages, product listings and code-level fixes.</li><li>Art direction for both brands: Vaukura’s identity and logo redesign, product photography with my own editing method, banners, newsletters, social media and on-page SEO.</li><li>Moved Vaukura’s room photos from the studio to generative AI (Nano Banana) under my own art direction.</li><li>Trade fair and event graphics: stand visuals, large format (roll-ups, pop-ups, displays), prepress, budgets and set-up planning.</li><li>Organized information-heavy workflows to speed up the team’s day-to-day, and automated repetitive tasks with AI.</li></ul></div></section>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--pink)"></span><h2>Web projects</h2></div><div class="cards"><div class="card"><span class="tag">P/01 · Web design · Figma</span><h3>Vaukura e-commerce website</h3><p>Full Figma design of the online store: structure, navigation and interface. It is the live website today, built from my design.</p><div class="chips"><span class="chip">Figma</span><span class="chip">UX/UI</span><span class="chip">E-commerce</span></div><a class="link" href="https://anasoriaael.com/proyectos/vaukura/">↗ anasoriaael.com/proyectos/vaukura</a></div><div class="card"><span class="tag">P/02 · Web redesign · B2B</span><h3>Cashdisplay website</h3><p>Brand refresh and redesign of the online store for advertising displays: a technical catalogue of around 3,000 products for businesses.</p><div class="chips"><span class="chip">UX/UI</span><span class="chip">Redesign</span><span class="chip">B2B e-commerce</span></div><a class="link" href="https://anasoriaael.com/proyectos/cashdisplay/">↗ anasoriaael.com/proyectos/cashdisplay</a></div></div></section>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lime)"></span><h2>Education</h2></div><div class="edu"><div><span class="y">2024 — 2025</span><span><b>Master’s in Creative Programming</b><small>LABASAD</small></span></div><div><span class="y">2018 — 2020</span><span><b>Higher Diploma in Print &amp; Multimedia Publishing Design</b><small>IES Puerta Bonita</small></span></div><div><span class="y">2016 — 2018</span><span><b>Higher Diploma in Audiovisual &amp; Live Events Production</b><small>IES Puerta Bonita</small></span></div></div></section>
+  <div class="headline"><span class="role"><span>Art Director &amp; UX/UI Specialist</span></span><span class="badge">6+ years in design</span></div>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--y)"></span><h2>Profile</h2></div><p class="profile">Art director and UX/UI specialist with more than 6 years of experience in design: branding, <span class="nw">e-commerce</span> and, in recent years, web and UX/UI design. I design interfaces in Figma, from structure to prototype, so they look good but above all are easy to use, and I can build them with HTML, CSS and JavaScript. My background is art direction and visual identity: generative AI produces material fast, but it needs someone with an eye for aesthetics to define the concept, keep the brand consistent and fix the mistakes, and that’s where I come in.</p></section>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lav)"></span><h2>Experience</h2></div><div class="job"><div class="job-top"><h3>Art Director &amp; Senior Graphic Designer</h3><span class="dates">04/2021 — 07/2026</span><span class="org">Vaukura / Cashdisplay · Grupo Herme</span><span class="place">Madrid</span></div><ul><li>Designed vaukura.com (~400 products) end to end in Figma and redesigned cashdisplay.com (~3,000) on top of the development agency’s version, coordinating the build with external teams.</li><li>Hands-on WordPress maintenance: themes, pages, product listings and code-level fixes.</li><li>Art direction for both brands: Vaukura’s identity and logo, product photography with my own editing method, generative AI room scenes (Nano Banana), banners, newsletters, social media and on-page SEO.</li><li>Trade fair and event graphics: stand visuals, large format (roll-ups, pop-ups, displays), prepress, budgets and set-up planning.</li><li>Information-heavy workflows to speed up the team’s day-to-day, and automation with AI.</li></ul></div><div class="job"><div class="job-top"><h3>Junior Graphic Designer</h3><span class="dates">2020</span><span class="org">Hawork Studio</span><span class="place">Madrid</span></div><ul><li>Corporate identities from scratch and signage for large events in central Madrid (Callao).</li></ul></div><div class="job"><div class="job-top"><h3>Graphic Designer · Internship</h3><span class="dates">2018</span><span class="org">H2H</span><span class="place">Milan, Italy</span></div><ul><li>Formats, posters and graphic pieces for advertising campaigns, trade fairs and events.</li></ul></div></section>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--pink)"></span><h2>Selected projects</h2></div><div class="cards"><div class="card"><span class="tag">P/01 · Web design · Figma</span><h3>Vaukura e-commerce website</h3><p>Full Figma design of the online store: structure, navigation and interface. It is the live website today, built from my design.</p><div class="chips"><span class="chip">Figma</span><span class="chip">UX/UI</span><span class="chip">E-commerce</span></div><a class="link" href="https://anasoriaael.com/proyectos/vaukura/">↗ anasoriaael.com/proyectos/vaukura</a></div><div class="card"><span class="tag">P/02 · Web redesign · B2B</span><h3>Cashdisplay website</h3><p>Brand refresh and redesign of the online store for advertising displays: a technical catalogue of around 3,000 products for businesses.</p><div class="chips"><span class="chip">UX/UI</span><span class="chip">Redesign</span><span class="chip">B2B e-commerce</span></div><a class="link" href="https://anasoriaael.com/proyectos/cashdisplay/">↗ anasoriaael.com/proyectos/cashdisplay</a></div></div></section>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--coral)"></span><h2>Education</h2></div><div class="edu"><div><span class="y">2024 — 2025</span><span><b>Master’s in Creative Programming</b><small>LABASAD</small></span></div><div><span class="y">2018 — 2020</span><span><b>Higher Diploma in Print &amp; Multimedia Publishing Design</b><small>IES Puerta Bonita</small></span></div><div><span class="y">2016 — 2018</span><span><b>Higher Diploma in Audiovisual &amp; Live Events Production</b><small>IES Puerta Bonita</small></span></div></div></section>
 </main>
 </div></body></html>

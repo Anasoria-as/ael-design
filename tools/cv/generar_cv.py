@@ -35,10 +35,10 @@ CONTACT = {
 CONTENT = {
     'es': {
         'file': 'CV_Ana_Soria_Ael_ES.pdf',
-        'title': 'Ana Soria Ael · Diseñadora web & UX/UI',
-        'role': 'Diseñadora web & UX/UI', 'chip': '+6 años',
+        'title': 'Ana Soria Ael · Directora de Arte & Especialista UX/UI',
+        'role': 'Directora de Arte & Especialista UX/UI', 'chip': '+6 años en diseño',
         'h': {'contact': 'Contacto', 'skills': 'Habilidades', 'languages': 'Idiomas', 'profile': 'Perfil',
-              'experience': 'Experiencia', 'projects': 'Proyectos web', 'education': 'Formación'},
+              'experience': 'Experiencia', 'projects': 'Proyectos destacados', 'education': 'Formación'},
         'labels': {'email': 'Email', 'phone': 'Teléfono', 'linkedin': 'LinkedIn', 'web': 'Portfolio', 'place': 'Ubicación'},
         'place': 'Madrid, España',
         'skills': [
@@ -50,30 +50,35 @@ CONTENT = {
         ],
         'languages': [('Español', 'Nativo'), ('Inglés', 'B2')],
         'qr': ('anasoriaael.com', 'Escanea para ver mis proyectos'),
-        'profile': 'Diseñadora web y UX/UI con seis años de experiencia en diseño gráfico, branding y e-commerce. '
+        'profile': 'Directora de arte y especialista UX/UI con más de 6 años de experiencia en diseño: branding, '
+                   'e-commerce y, en los últimos años, diseño web y UX/UI. '
                    'Diseño interfaces en Figma, de la estructura al prototipo, para que sean bonitas pero sobre todo '
-                   'fáciles de usar, y sé maquetarlas con HTML, CSS (Flexbox, Grid, responsive) y JavaScript. Vengo de '
+                   'fáciles de usar, y sé maquetarlas con HTML, CSS y JavaScript. Mi base es '
                    'la dirección de arte y la identidad visual: la IA generativa produce material rápido, pero necesita '
                    'a alguien con criterio estético que defina el concepto, mantenga la coherencia de marca y corrija '
-                   'los errores, y ahí es donde entra mi perfil. También integro la IA en los flujos de trabajo, tanto en '
-                   'la organización del equipo como en el proceso de diseño, para que los diseñadores vayamos más rápido '
-                   'sin perder calidad.',
+                   'los errores, y ahí es donde entra mi perfil.',
         'jobs': [{
             'role': 'Directora de Arte & Diseñadora Gráfica Senior', 'dates': '04/2021 — 07/2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
             'points': [
                 'Diseño completo en Figma de vaukura.com (~400 productos) y rediseño de cashdisplay.com (~3.000) sobre '
                 'la versión de la agencia de desarrollo, coordinando la implementación con equipos externos.',
-                'Mantenimiento y edición directa en WordPress: personalización de temas, páginas nuevas, fichas de '
-                'producto e incidencias resueltas con código.',
-                'Dirección de arte de ambas marcas: rediseño de la identidad y el logotipo de Vaukura, fotografía de '
-                'producto con un método de edición propio, banners, newsletters, redes sociales y SEO on-page.',
-                'Fotos de ambiente de Vaukura llevadas del estudio a la IA generativa (Nano Banana) con dirección '
-                'de arte propia.',
+                'Mantenimiento de WordPress: temas, páginas, fichas e incidencias resueltas con código.',
+                'Dirección de arte de ambas marcas: identidad y logotipo de Vaukura, fotografía de producto con un método '
+                'de edición propio, ambientes con IA generativa (Nano Banana), banners, newsletters, redes y SEO on-page.',
                 'Gráfica para ferias y eventos: visual del stand, gran formato (roll-ups, pop-ups, expositores), '
                 'preimpresión, presupuestos y organización del montaje.',
-                'Organización de flujos de trabajo con mucha carga de información para agilizar el día a día del '
-                'equipo, y automatización de tareas repetitivas con IA.',
+                'Flujos de trabajo para agilizar el día a día del equipo y automatización de tareas con IA.',
+            ]}, {
+            'role': 'Diseñadora Gráfica Junior', 'dates': '2020',
+            'org': 'Hawork Studio', 'place': 'Madrid',
+            'points': [
+                'Identidades corporativas desde cero y cartelería para grandes eventos en Callao.',
+            ]}, {
+            'role': 'Diseñadora Gráfica · Prácticas', 'dates': '2018',
+            'org': 'H2H', 'place': 'Milán, Italia',
+            'points': [
+                'Formatos, cartelería y piezas gráficas para campañas publicitarias, ferias y eventos.',
             ]}],
         'projects': [
             {'tag': 'P/01 · Diseño web · Figma', 'title': 'Web e-commerce de Vaukura',
@@ -93,10 +98,10 @@ CONTENT = {
     },
     'en': {
         'file': 'CV_Ana_Soria_Ael_EN.pdf',
-        'title': 'Ana Soria Ael · Web & UX/UI Designer',
-        'role': 'Web & UX/UI Designer', 'chip': '+6 years',
+        'title': 'Ana Soria Ael · Art Director & UX/UI Specialist',
+        'role': 'Art Director & UX/UI Specialist', 'chip': '6+ years in design',
         'h': {'contact': 'Contact', 'skills': 'Skills', 'languages': 'Languages', 'profile': 'Profile',
-              'experience': 'Experience', 'projects': 'Web projects', 'education': 'Education'},
+              'experience': 'Experience', 'projects': 'Selected projects', 'education': 'Education'},
         'labels': {'email': 'Email', 'phone': 'Phone', 'linkedin': 'LinkedIn', 'web': 'Portfolio', 'place': 'Location'},
         'place': 'Madrid, Spain',
         'skills': [
@@ -108,29 +113,35 @@ CONTENT = {
         ],
         'languages': [('Spanish', 'Native'), ('English', 'B2')],
         'qr': ('anasoriaael.com', 'Scan to see my projects'),
-        'profile': 'Web and UX/UI designer with six years of experience in graphic design, branding and e-commerce. '
+        'profile': 'Art director and UX/UI specialist with more than 6 years of experience in design: branding, '
+                   'e-commerce and, in recent years, web and UX/UI design. '
                    'I design interfaces in Figma, from structure to prototype, so they look good but above all are easy '
-                   'to use, and I can build them with HTML, CSS (Flexbox, Grid, responsive) and JavaScript. I come from '
+                   'to use, and I can build them with HTML, CSS and JavaScript. My background is '
                    'art direction and visual identity: generative AI produces material fast, but it needs someone with an '
                    'eye for aesthetics to define the concept, keep the brand consistent and fix the mistakes, and that’s '
-                   'where I come in. I also bring AI into workflows, both in how the team is organized and in the design '
-                   'process, so designers can move faster without losing quality.',
+                   'where I come in.',
         'jobs': [{
             'role': 'Art Director & Senior Graphic Designer', 'dates': '04/2021 — 07/2026',
             'org': 'Vaukura / Cashdisplay · Grupo Herme', 'place': 'Madrid',
             'points': [
                 'Designed vaukura.com (~400 products) end to end in Figma and redesigned cashdisplay.com (~3,000) on '
                 'top of the development agency’s version, coordinating the build with external teams.',
-                'Hands-on WordPress maintenance and edits: theme customization, new pages, product listings and '
-                'code-level fixes.',
-                'Art direction for both brands: Vaukura’s identity and logo redesign, product photography with my own '
-                'editing method, banners, newsletters, social media and on-page SEO.',
-                'Moved Vaukura’s room photos from the studio to generative AI (Nano Banana) under my own art '
-                'direction.',
+                'Hands-on WordPress maintenance: themes, pages, product listings and code-level fixes.',
+                'Art direction for both brands: Vaukura’s identity and logo, product photography with my own editing '
+                'method, generative AI room scenes (Nano Banana), banners, newsletters, social media and on-page SEO.',
                 'Trade fair and event graphics: stand visuals, large format (roll-ups, pop-ups, displays), prepress, '
                 'budgets and set-up planning.',
-                'Organized information-heavy workflows to speed up the team’s day-to-day, and automated repetitive '
-                'tasks with AI.',
+                'Information-heavy workflows to speed up the team’s day-to-day, and automation with AI.',
+            ]}, {
+            'role': 'Junior Graphic Designer', 'dates': '2020',
+            'org': 'Hawork Studio', 'place': 'Madrid',
+            'points': [
+                'Corporate identities from scratch and signage for large events in central Madrid (Callao).',
+            ]}, {
+            'role': 'Graphic Designer · Internship', 'dates': '2018',
+            'org': 'H2H', 'place': 'Milan, Italy',
+            'points': [
+                'Formats, posters and graphic pieces for advertising campaigns, trade fairs and events.',
             ]}],
         'projects': [
             {'tag': 'P/01 · Web design · Figma', 'title': 'Vaukura e-commerce website',
@@ -152,7 +163,7 @@ CONTENT = {
 
 CSS = """
 /* Mismo estilo que anasoriaael.com: DM Serif Display (titulares), Inter (texto), DM Mono (etiquetas),
-   barra lateral oscura y los pasteles de la web (amarillo, lila, rosa, coral y lima). */
+   barra lateral oscura y los pasteles de la web (amarillo, lila, rosa y coral; en el CV, sin verde). */
 @page { size: 210mm 297mm; margin: 0; }   /* la hoja mide exactamente lo mismo que el diseño (sin línea blanca) */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root { --ink: #1B1B1F; --muted: #5F6166; --side: #1B1B1F; --side-ink: #F4F3EF; --side-muted: #A9AAB0; --line: #D9D9D4;
@@ -176,7 +187,7 @@ a { color: inherit; text-decoration: none; }
 .group::before { content: ''; width: 7px; height: 7px; background: var(--y); flex: none; }
 .group:nth-of-type(5n+2)::before { background: var(--lav); }
 .group:nth-of-type(5n+3)::before { background: var(--coral); }
-.group:nth-of-type(5n+4)::before { background: var(--lime); }
+.group:nth-of-type(5n+4)::before { background: var(--coral); }
 .group:nth-of-type(5n)::before { background: var(--pink); }
 .chips { display: flex; flex-wrap: wrap; gap: 4px 3px; }
 .chip { font-size: 8.5px; line-height: 1; padding: 4px 6.5px 3.5px; border: 1px solid rgba(244,243,239,.38); border-radius: 999px; white-space: nowrap; }
@@ -194,12 +205,11 @@ a { color: inherit; text-decoration: none; }
 .name span { display: flex; align-items: flex-end; gap: 3px; }
 .name i { display: block; width: 8px; height: 8px; background: var(--y); box-shadow: inset 0 0 0 1px var(--ink); margin-bottom: 5px; }
 .headline { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--ink); }
-/* rotulador lima detrás del rol, con esquinas rectas como en la web (bloque sólido: se ve igual en cualquier visor de PDF) */
 .role { font-size: 15.4px; font-weight: 600; letter-spacing: -.02em; }
-/* subrayado «hecho a mano» como en la web: franja lima en la mitad de abajo del texto que asoma por los lados */
-.role span { background: linear-gradient(transparent 55%, var(--lime) 55%, var(--lime) 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
-.badge { font-family: var(--mono); font-size: 9.2px; letter-spacing: .06em; text-transform: uppercase; background: var(--lav); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px 3px; transform: rotate(-3deg); }
-.sec { margin-top: 21px; }
+/* subrayado «hecho a mano» como en la web: franja amarilla en la mitad de abajo del texto que asoma por los lados */
+.role span { background: linear-gradient(transparent 55%, var(--y) 55%, var(--y) 92%, transparent 92%); padding: 0 .15em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.badge { font-family: var(--mono); font-size: 9.2px; letter-spacing: .06em; text-transform: uppercase; background: var(--lav); color: var(--ink); border: 1px solid var(--ink); border-radius: 999px; padding: 4px 10px 3px; white-space: nowrap; }   /* recta */
+.sec { margin-top: 18px; }
 .sec-h { display: flex; align-items: center; gap: 8px; margin-bottom: 7px; }
 .sq { width: 11px; height: 11px; border: 1px solid var(--ink); border-radius: 0; flex: none; }   /* recto, como el punto de «Ael.» */
 .sec-h h2 { font-family: var(--serif); font-weight: 400; font-size: 19px; line-height: 1; letter-spacing: -.005em; }
@@ -212,12 +222,14 @@ a { color: inherit; text-decoration: none; }
 .place { font-family: var(--mono); font-size: 8.6px; color: var(--muted); text-align: right; margin-top: 3px; }
 .job ul { list-style: none; margin-top: 7px; display: grid; gap: 4px; }
 .job li { position: relative; padding-left: 14px; font-size: 11px; line-height: 1.52; }
+.job + .job { margin-top: 9px; }
+.job + .job ul { margin-top: 4px; }
 .job li::before { content: ''; position: absolute; left: 0; top: .52em; width: 6px; height: 6px; background: var(--coral); box-shadow: inset 0 0 0 1px var(--ink); }
 .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
 /* tarjetas «pegatina», como las recomendaciones de la web: borde fino que abajo es más grueso */
 .card { border: 1px solid var(--ink); border-bottom-width: 4px; border-radius: 10px; padding: 11px 13px 11px; display: flex; flex-direction: column; }
 .card:nth-child(1) { background: var(--lav); }
-.card:nth-child(2) { background: var(--lime); }
+.card:nth-child(2) { background: var(--pink); }
 .card .tag { font-family: var(--mono); font-size: 8.4px; letter-spacing: .04em; color: #3A3A40; }
 .card h3 { font-family: var(--serif); font-weight: 400; font-size: 15px; line-height: 1.1; margin-top: 3px; }
 .card p { font-size: 10.3px; line-height: 1.5; margin-top: 4px; }
@@ -273,7 +285,7 @@ def build(lang, photo=None):
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--y)"></span><h2>{e(h['profile'])}</h2></div><p class="profile">{tx(c['profile'])}</p></section>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lav)"></span><h2>{e(h['experience'])}</h2></div>{jobs}</section>
   <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--pink)"></span><h2>{e(h['projects'])}</h2></div><div class="cards">{cards}</div></section>
-  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--lime)"></span><h2>{e(h['education'])}</h2></div><div class="edu">{edu}</div></section>
+  <section class="sec"><div class="sec-h"><span class="sq" style="background:var(--coral)"></span><h2>{e(h['education'])}</h2></div><div class="edu">{edu}</div></section>
 </main>
 </div></body></html>"""
 

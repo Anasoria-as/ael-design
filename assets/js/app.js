@@ -491,7 +491,8 @@
           '<div class="badge-top"><span class="badge-logo" aria-hidden="true">Ael<i></i></span><span class="badge-mono">ID · 2026</span></div>' +
           '<div class="badge-photo"><img src="' + esc(a.photo) + '" alt="' + (lang === 'en' ? 'Ana Soria Ael sitting on a stool' : 'Ana Soria Ael sentada en un taburete') + '"></div>' +
           '<p class="badge-name">' + esc(SITE.name) + '</p>' +
-          '<p class="badge-role"><span>' + esc(t(SITE.hero.role)) + '</span></p>' +
+          // las dos últimas palabras juntas, para que no se quede «UX/UI» sola en otra línea
+          '<p class="badge-role"><span>' + esc(t(SITE.hero.role)).replace(/ (\S+)$/, '\u00a0$1') + '</span></p>' +
           '<div class="badge-bottom"><span class="badge-mono">' + esc(city.toUpperCase()) + '</span>' +
             '<span class="badge-code" aria-hidden="true"><i style="background:var(--pink)"></i><i style="background:var(--lav)"></i><i style="background:var(--lime)"></i><i style="background:var(--coral)"></i><i style="background:var(--y)"></i></span></div>' +
         '</div>' +
@@ -767,12 +768,12 @@
 
     // título y descripción de cada vista (buscadores y pestaña)
     var SEO = {
-      es: { title: 'Ana Soria Ael · Diseñadora web, UX/UI y gráfica en Madrid',
-            desc: 'Portfolio de Ana Soria Ael, diseñadora web y UX/UI en Madrid con seis años de diseño gráfico y branding: Figma, e-commerce, dirección de arte y código.',
-            about: 'Ana Soria Ael, diseñadora web y UX/UI en Madrid con seis años de diseño gráfico y branding, en estudio y en empresa: marcas, tiendas online, Figma y código.' },
-      en: { title: 'Ana Soria Ael · Web, UX/UI & Graphic Designer in Madrid',
-            desc: 'Portfolio of Ana Soria Ael, web and UX/UI designer in Madrid with six years of graphic design and branding: Figma, e-commerce, art direction and code.',
-            about: 'Ana Soria Ael, web and UX/UI designer in Madrid with six years of graphic design and branding, in studio and in-house: brands, online stores, Figma and code.' }
+      es: { title: 'Ana Soria Ael · Directora de arte y especialista UX/UI en Madrid',
+            desc: 'Portfolio de Ana Soria Ael, directora de arte y especialista UX/UI en Madrid, con más de 6 años de experiencia en diseño: branding, e-commerce, diseño web en Figma y código.',
+            about: 'Ana Soria Ael, directora de arte y especialista UX/UI en Madrid, con más de 6 años de experiencia en diseño, en estudio y en empresa: marcas, tiendas online, Figma y código.' },
+      en: { title: 'Ana Soria Ael · Art Director & UX/UI Specialist in Madrid',
+            desc: 'Portfolio of Ana Soria Ael, art director and UX/UI specialist in Madrid with more than 6 years of experience in design: branding, e-commerce, web design in Figma and code.',
+            about: 'Ana Soria Ael, art director and UX/UI specialist in Madrid with more than 6 years of experience in design, in studio and in-house: brands, online stores, Figma and code.' }
     }[lang];
     var title = SEO.title, desc = SEO.desc;
     if (view === 'about') { title = ui('about_title') + ' · ' + SEO.title; desc = SEO.about; }
