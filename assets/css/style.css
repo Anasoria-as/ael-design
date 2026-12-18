@@ -1310,3 +1310,9 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .proy-side .stat-card { background: var(--peach); }
 /* proyectos: el (05) también en melocotón */
 #proyectos .h2 sup { color: var(--peach); }
+
+/* portada: subrayado de «Directora de Arte & Especialista UX/UI» en lila, «Madrid, España» en melocotón
+   y el cuadradito de «Abierta a nuevas oportunidades» en rosa */
+.role mark { --hl: var(--lav); }
+.hero-top .mono.muted { background: var(--peach); }
+.status i { background: var(--pink); }
