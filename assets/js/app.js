@@ -630,7 +630,7 @@
       var items = arr(s.list);
       var body = items.length
         ? '<ul class="bullets">' + items.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('') + '</ul>'
-        : '<p>' + esc(t(s.text)) + '</p>';
+        : String(t(s.text) || '').split(/\n\s*\n/).map(function (par) { return '<p>' + esc(par.trim()) + '</p>'; }).join('');   // una línea en blanco = párrafo nuevo
       // las imágenes de la sección (y el comparador, si se marca aquí) salen justo debajo de su texto
       var media = sectionMedia(s, p) + (s.compare ? compareBlock(p) : '');
       return '<section class="case-sec' + (media ? ' has-media' : '') + '"><h2>' + esc(t(s.title)) + '</h2><div>' + body + '</div>' +

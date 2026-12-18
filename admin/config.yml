@@ -310,6 +310,7 @@ singletons:
           widget: string
       - name: text
         label: Texto
+        hint: Deja una línea en blanco para separar párrafos.
         widget: object
         collapsed: false
         fields:

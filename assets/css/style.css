@@ -1454,3 +1454,6 @@ html.menu-open body { overflow: hidden; }
   html.menu-dragging .nav, html.menu-dragging body::after, html.menu-dragging .topbar::after { transition: none; }
   html.menu-dragging .nav > a:nth-child(n) { color: var(--ink); }
 }
+
+/* Textos de los proyectos con más de un párrafo */
+.case-sec p + p { margin-top: .9em; }
