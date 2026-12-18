@@ -1335,3 +1335,19 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
   /* toda la sección por encima de «Experiencia», para que la caja del CV que asoma sobre ella se pueda pulsar */
   .about-hero { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); position: relative; z-index: 3; }
 }
+
+/* portada (definitivo): subrayado del rol en rosa y «Madrid, España» en melocotón */
+.role mark { --hl: var(--pink); }
+.hero-top .mono.muted { background: var(--peach); }
+
+/* portada: «Descarga mi CV» con la tipografía de los titulares (la de «Ana Soria Ael» y la caja del CV de Sobre mí) */
+.cv-card .cv-head strong { font-family: var(--serif); font-weight: 400; font-size: clamp(1.6rem, 2.2vw, 1.9rem); line-height: 1; letter-spacing: -.005em; }
+/* en ordenador la caja solo ocupa lo que necesita: «PDF · 1 página» termina justo donde termina la pastilla de inglés */
+@media (min-width: 601px) {
+  .hero-grid .cv-card { width: max-content; max-width: 100%; justify-self: start; }
+  .hero-grid .cv-card .cv-buttons { display: grid; grid-template-columns: 1fr 1fr; gap: .5rem; }
+  .hero-grid .cv-card .cv-btn { justify-content: center; }
+}
+@media (min-width: 1001px) { .hero-grid .cv-card { justify-self: end; } }
+/* Sobre mí: «PDF · 1 página» con la misma letra y el mismo gris que en la caja del CV de la portada */
+.cv-banner p.mono { font-family: var(--mono); font-size: .76rem; letter-spacing: .04em; text-transform: uppercase; color: var(--muted); margin-top: .5rem; }

@@ -507,7 +507,7 @@
       ? '<div class="about-head-text"><p class="about-kicker"><span aria-hidden="true">//</span>' + esc(ui('about_title')) + '</p>' +
           '<h1 class="about-title">' + rich(t(a.title)).replace(/<(\/?)strong>/g, '<$1em>') + '<span class="sq" aria-hidden="true"></span></h1></div>'
       : '<h1 class="page-title">' + esc(ui('about_title')) + '<span class="sq" aria-hidden="true"></span></h1>';
-    var cv = '<div class="cv-banner"><div><h2>' + esc(ui('cv_title')) + '</h2><p>' + esc(ui('cv_note')) + '</p></div>' + cvButtons() + '</div>';
+    var cv = '<div class="cv-banner"><div><h2>' + esc(ui('cv_title')) + '</h2><p class="mono muted">' + esc(ui('cv_note')) + '</p></div>' + cvButtons() + '</div>';
     var text = arr(a.paragraphs).map(function (p) { return '<p>' + rich(p) + '</p>'; }).join('') +
       (t(a.quote) ? '<p class="about-quote">' + esc(t(a.quote)) + '</p>' : '') +
       (t(a.signature) ? '<p class="about-sign">' + esc(t(a.signature)) + '</p>' : '');
