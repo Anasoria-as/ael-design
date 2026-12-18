@@ -857,6 +857,43 @@
   document.addEventListener('pointerdown', function (e) {
     if (nav.classList.contains('open') && !e.target.closest('#nav') && !e.target.closest('#menu-btn')) closeMenu();
   });
+  // deslizar el panel hacia abajo para cerrarlo, como en las apps del móvil:
+  // el panel sigue al dedo y, al soltar, se cierra si lo has bajado bastante (o deprisa); si no, vuelve a su sitio
+  (function () {
+    var y0 = 0, x0 = 0, t0 = 0, dy = 0, tracking = false, dragging = false;
+    nav.addEventListener('touchstart', function (e) {
+      if (!nav.classList.contains('open') || e.touches.length !== 1) return;
+      tracking = true; dragging = false; dy = 0;
+      y0 = e.touches[0].clientY; x0 = e.touches[0].clientX; t0 = Date.now();
+    }, { passive: true });
+    nav.addEventListener('touchmove', function (e) {
+      if (!tracking) return;
+      var y = e.touches[0].clientY - y0, x = e.touches[0].clientX - x0;
+      if (!dragging) {
+        if (Math.abs(y) < 6 && Math.abs(x) < 6) return;
+        // solo hacia abajo, más vertical que horizontal y con el panel arriba del todo
+        if (y <= 0 || Math.abs(x) > y || nav.scrollTop > 0) { tracking = false; return; }
+        dragging = true; root.classList.add('menu-dragging');
+      }
+      e.preventDefault();
+      dy = Math.max(0, y);
+      nav.style.transform = 'translateY(' + dy + 'px)';
+      root.style.setProperty('--menu-dim', String(Math.max(0, 1 - dy / (nav.offsetHeight || 1))));
+    }, { passive: false });
+    function endDrag() {
+      if (!tracking) return;
+      tracking = false;
+      if (!dragging) return;
+      dragging = false;
+      var fast = dy > 30 && dy / Math.max(1, Date.now() - t0) > 0.5;
+      root.classList.remove('menu-dragging');
+      root.style.removeProperty('--menu-dim');
+      nav.style.transform = '';
+      if (fast || dy > nav.offsetHeight * 0.25) closeMenu();
+    }
+    nav.addEventListener('touchend', endDrag);
+    nav.addEventListener('touchcancel', endDrag);
+  })();
   window.addEventListener('resize', function () { if (window.innerWidth > 820) closeMenu(); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMenu(); });
 

@@ -1446,3 +1446,11 @@ body { background-color: var(--dark); background-image: linear-gradient(var(--bg
    Safari dejaba de llevar fija la barra de arriba (el menú ya no te seguía al hacer scroll) */
 html.menu-open { overflow: visible; }
 html.menu-open body { overflow: hidden; }
+
+/* Menú del móvil: mientras lo arrastras hacia abajo, el panel sigue al dedo y el fondo se va aclarando */
+@media (max-width: 820px) {
+  .nav { overscroll-behavior: contain; }
+  html.menu-dim body::after, html.menu-dim .topbar::after { opacity: var(--menu-dim, 1); }
+  html.menu-dragging .nav, html.menu-dragging body::after, html.menu-dragging .topbar::after { transition: none; }
+  html.menu-dragging .nav > a:nth-child(n) { color: var(--ink); }
+}
