@@ -1293,3 +1293,7 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* titular de Sobre mí: la palabra destacada va en cursiva con el subrayado lila, sin negrita
    (antes era un <strong> y, al estar dentro del texto, heredaba la negrita de los párrafos) */
 .about-title em { font-style: italic; font-weight: 400; color: var(--ink); background: linear-gradient(transparent 52%, var(--lav) 52%, var(--lav) 88%, transparent 88%); padding: 0 .06em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
+/* portada: «Sobre mí» con el mismo reborde de pegatina que «Ver proyectos» (borde fino y 6 px abajo) */
+.hero .actions .btn-ghost { border: 1px solid var(--ink); border-bottom-width: 6px; padding-block: 1rem .8rem; }
+.hero .actions .btn-ghost:hover { transform: translateY(2px); border-bottom-width: 4px; }
