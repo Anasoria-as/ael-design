@@ -1326,3 +1326,11 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* «Descarga mi CV» (portada y Sobre mí): español en melocotón */
 .cv-card .cv-btn:nth-child(1) .code, .cv-card .cv-btn:nth-child(1):hover,
 .cv-banner .cv-btn:nth-child(1) .code, .cv-banner .cv-btn:nth-child(1):hover { background: var(--peach); }
+
+/* Sobre mí (solo ordenador): la columna de la acreditación y el CV no empuja hacia abajo «Experiencia»;
+   la experiencia empieza tras la biografía con el mismo hueco que hay entre secciones
+   (desde 1200 px de ancho; más estrecho, el texto de la experiencia chocaría con la caja del CV) */
+@media (min-width: 1200px) {
+  .about-body.has-badge .portrait { height: 0; overflow: visible; position: relative; z-index: 2; }
+  .about-hero { padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+}
