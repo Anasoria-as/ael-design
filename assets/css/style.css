@@ -1321,3 +1321,5 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 .role mark { --hl: var(--peach); }
 .hero-top .mono.muted { background: var(--pink); }
 .hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--peach); }
+/* portada: «Ver proyectos» en lila */
+.hero .actions .btn-primary, .hero .actions .btn-primary:hover { background: var(--lav); }
