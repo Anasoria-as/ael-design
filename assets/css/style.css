@@ -1301,3 +1301,12 @@ html[lang="en"] #app[data-prerender] { visibility: hidden; }
 /* pie: LinkedIn en azul (el CV sigue en lila) · Sobre mí: «creative» subrayado en rosa */
 .contact .contact-links .btn-ghost:nth-child(1) { background: var(--sky); }
 .about-title em { background: linear-gradient(transparent 52%, var(--pink) 52%, var(--pink) 88%, transparent 88%); }
+
+/* cursor: al acercarse a un botón o pastilla el círculo crece con un relleno blanquecino (antes amarillo);
+   sobre los proyectos, el círculo de «Ver» en amarillo (antes lila) */
+.cursor-ring.hover { background: rgba(255, 255, 255, .55); }
+.cursor-ring.view { background: var(--y); border-color: var(--ink); }
+/* proyectos: la tarjeta de «+6 años» en melocotón (antes lila) */
+.proy-side .stat-card { background: var(--peach); }
+/* proyectos: el (05) también en melocotón */
+#proyectos .h2 sup { color: var(--peach); }
