@@ -1050,12 +1050,20 @@
       if (!m || m.length < 3 || (m.length > 3 && +m[3] < .5)) return null;   // transparente: mirar el de detrás
       return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2] < 110;
     }
+    // el fondo que se ve: si hay un degradado de un solo color encima del color de fondo, manda el degradado
+    // (el body es oscuro por debajo, para el rebote de iOS, pero se pinta crema con un degradado)
+    function bgDark(el, ps) {
+      var c = getComputedStyle(el, ps);
+      var g = c.backgroundImage && c.backgroundImage.match(/rgba?\([^)]*\)/);
+      var d = g ? isDark(g[0]) : null;
+      return d !== null ? d : isDark(c.backgroundColor);
+    }
     function darkUnder(x, y) {
       for (var el = document.elementFromPoint(x, y); el && el.nodeType === 1; el = el.parentElement) {
-        var d = isDark(getComputedStyle(el).backgroundColor);
+        var d = bgDark(el);
         if (d !== null) return d;
-        if (el.matches('.section, .contact, footer, #proyectos')) {      // las bandas de color van en ::before
-          d = isDark(getComputedStyle(el, '::before').backgroundColor);
+        if (el.matches('.hero, .section, .contact, footer, #proyectos')) {      // las bandas de color van en ::before
+          d = bgDark(el, '::before');
           if (d !== null) return d;
         }
       }
