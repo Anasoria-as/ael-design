@@ -97,6 +97,13 @@ Cada proyecto tiene su propia dirección, por ejemplo `anasoriaael.com/proyectos
 - El script también pone un número de versión a `style.css` y `app.js` en cada página, para que los navegadores no se queden con una copia antigua después de publicar.
 - El icono redondo que sale junto a la web en Google es `assets/img/favicon-192.png` (192 × 192, con el contenido dentro del círculo porque Google lo recorta así; `favicon.ico` en la raíz es la versión pequeña de respaldo). Si se cambia, Google tarda de unos días a unas semanas en mostrarlo; se acelera en Google Search Console → Inspección de URLs → `https://anasoriaael.com/` → Solicitar indexación.
 
+## Versión en inglés
+
+Cada página tiene su dirección en inglés: `/en/`, `/en/about/` y `/en/projects/<proyecto>/`. Las crea también `tools/generar_paginas.py`, con los textos `"en"` de `content/`; no se editan a mano.
+
+- El botón ES/EN cambia de idioma y de dirección sin recargar. Para enviar la web en inglés, comparte `anasoriaael.com/en/`.
+- Quien entra en la dirección en español con el navegador en otro idioma pasa solo a la versión en inglés (los buscadores y bots, no). Lo hace el primer script de `index.html`.
+
 ## Web en construcción
 
 `python3 tools/construccion.py` copia `en-construccion/index.html` encima de la portada, «Sobre mí», cada proyecto y la 404: cualquier dirección de la web muestra «Vuelvo pronto», con tu correo, LinkedIn y los CV.

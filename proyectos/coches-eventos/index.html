@@ -9,6 +9,9 @@
 <meta name="author" content="Ana Soria Ael">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <link rel="canonical" href="https://anasoriaael.com/proyectos/coches-eventos/">
+<link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/coches-eventos/">
+<link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/coches-eventos/">
+<link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/coches-eventos/">
 <meta name="theme-color" content="#1B1B1F">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://anasoriaael.com/proyectos/coches-eventos/">
@@ -126,18 +129,24 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="assets/css/style.css?v=bec37367">
+<link rel="stylesheet" href="assets/css/style.css?v=e3ccdd78">
 <link rel="expect" href="#ael-end" blocking="render">
 <script>
-  /* Aplica el idioma guardado antes de pintar, para evitar parpadeos */
+  /* El idioma lo marca la dirección (/en/… es inglés). Quien eligió inglés o tiene el navegador en
+     otro idioma pasa a la versión en inglés de la misma página; los buscadores y bots no se mueven,
+     y tampoco quien ya está navegando por la web. */
   (function () {
-    var d = document.documentElement;
-    var l = null;
-    try {
-      l = localStorage.getItem('ael-lang');
-    } catch (e) {}
+    var d = document.documentElement, p = location.pathname, l = null, m;
+    if (/^\/en(\/|$)/.test(p)) { d.setAttribute('lang', 'en'); return; }
+    d.setAttribute('lang', 'es');
+    try { l = localStorage.getItem('ael-lang'); } catch (e) {}
     if (l !== 'es' && l !== 'en') l = /^es/i.test(navigator.language || 'es') ? 'es' : 'en';
-    d.setAttribute('lang', l);
+    if (l === 'es' || document.referrer.indexOf(location.origin + '/') === 0) return;
+    if (/bot|crawl|spider|slurp|google|bing|facebookexternal|lighthouse|preview|chatgpt|perplexity|claude/i.test(navigator.userAgent)) return;
+    window.aelMoving = true;
+    d.style.visibility = 'hidden';
+    m = p.match(/^\/proyectos\/([^\/]+)/);
+    location.replace((m ? '/en/projects/' + m[1] + '/' : /^\/sobre-mi/.test(p) ? '/en/about/' : '/en/') + location.search + location.hash);
   })();
 </script>
 <script>
@@ -145,6 +154,7 @@
      Las visitas de Ana no cuentan: anasoriaael.com/?soy-ana marca este dispositivo
      y anasoriaael.com/?no-soy-ana lo desmarca. */
   (function () {
+    if (window.aelMoving) return;   // va a pasar a /en/: allí se cuenta
     var TOKEN = '99f17e9b26ac4660b8db816873d00c22';   // token de Cloudflare → Web Analytics (vacío = contador apagado)
     try {
       var q = location.search;
@@ -206,7 +216,7 @@
 <div class="cursor-ring" aria-hidden="true"><span></span></div>
 <div class="cursor-dot" aria-hidden="true"></div>
 
-<script src="assets/js/app.js?v=e50dd201"></script>
+<script src="assets/js/app.js?v=c29ff101"></script>
 <span id="ael-end" hidden></span>
 <!--/AEL:BODY-->
 </body>

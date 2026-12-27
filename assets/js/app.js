@@ -19,10 +19,9 @@
   function store(key, val) { try { localStorage.setItem(key, val); } catch (e) {} }
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
 
-  // Idioma inicial: guardado > navegador
-  if (!read('ael-lang')) {
-    lang = (navigator.language || 'es').toLowerCase().indexOf('es') === 0 ? 'es' : 'en';
-  }
+  // El idioma lo marca la dirección: /en/… es inglés y el resto, español.
+  // (Quien tiene el navegador en otro idioma pasa a /en/ desde el script de la cabecera de index.html.)
+  lang = /^\/en(\/|$)/.test(location.pathname) ? 'en' : 'es';
 
   function esc(s) {
     return String(s == null ? '' : s)
@@ -42,7 +41,10 @@
   function ui(key) { return (SITE && SITE.ui[lang] && SITE.ui[lang][key]) || key; }
 
   // Dirección propia de cada proyecto: anasoriaael.com/proyectos/slug/
-  function projectUrl(p) { return 'proyectos/' + encodeURIComponent(p.slug) + '/'; }
+  // (en inglés, anasoriaael.com/en/projects/slug/)
+  function projectUrl(p) { return (lang === 'en' ? 'en/projects/' : 'proyectos/') + encodeURIComponent(p.slug) + '/'; }
+  function aboutUrl() { return lang === 'en' ? 'en/about/' : 'sobre-mi/'; }
+  function homeUrl(anchor) { return (lang === 'en' ? 'en/' : '') + '#' + anchor; }
   // Título para Google: «Vaukura · Dirección de arte, branding y E-commerce · Ana Soria Ael» (o corto si no cabe)
   function projectTitle(p) {
     var parts = String(t(p.kind) || '').split(' · ').filter(Boolean).map(function (k, i) {
@@ -406,8 +408,8 @@
           '<div>' +
             '<p class="role"><mark>' + esc(t(h.role)) + '</mark></p>' +
             '<p class="intro">' + esc(t(h.intro)).replace(/(\w)-(\w)/g, '$1&#8209;$2') + '</p>' +
-            '<div class="actions"><a class="btn btn-primary" href="#proyectos">' + esc(ui('see_projects')) + ' <span class="arr">→</span></a>' +
-            '<a class="btn btn-ghost" href="sobre-mi/">' + esc(ui('nav_about')) + '</a></div>' +
+            '<div class="actions"><a class="btn btn-primary" href="' + homeUrl('proyectos') + '">' + esc(ui('see_projects')) + ' <span class="arr">→</span></a>' +
+            '<a class="btn btn-ghost" href="' + aboutUrl() + '">' + esc(ui('nav_about')) + '</a></div>' +
           '</div>' +
           '<aside class="cv-card" aria-label="' + esc(ui('cv_title')) + '">' +
             '<div class="cv-head"><strong>' + esc(ui('cv_title')) + '</strong><span class="mono muted">' + esc(ui('cv_note')) + '</span></div>' +
@@ -470,10 +472,11 @@
     '</section>';
   }
 
+  var CHIP_EN = { 'Prototipado': 'Prototyping', 'Diseño responsive': 'Responsive design' };   // herramientas que cambian en inglés
   function skillsBlock() {
     return '<div class="skills">' + arr(SITE.skills).map(function (g) {
       return '<div class="skill-row"><span class="mono slash">' + esc(t(g.group)) + '</span><div class="chips">' +
-        arr(g.items).map(function (i) { return '<span class="chip">' + esc(i) + '</span>'; }).join('') + '</div></div>';
+        arr(g.items).map(function (i) { return '<span class="chip">' + esc(lang === 'en' && CHIP_EN[i] || i) + '</span>'; }).join('') + '</div></div>';
     }).join('') + '</div>';
   }
 
@@ -648,7 +651,7 @@
     return '' +
       '<article class="wrap">' +
         '<header class="case-head">' +
-          '<a class="back" href="#proyectos">← ' + esc(ui('back')) + '</a>' +
+          '<a class="back" href="' + homeUrl('proyectos') + '">← ' + esc(ui('back')) + '</a>' +
           '<span class="mono slash">' + esc(t(p.kind)) + '</span>' +
           '<h1 class="case-title">' + esc(t(p.title)) + '</h1>' +
           '<p class="lead">' + esc(t(p.summary)) + '</p>' +
@@ -726,29 +729,29 @@
 
   /* ---------- router ----------
      Portada: #inicio, #proyectos, #contacto.
-     Sobre mí: /sobre-mi/ · Proyectos: /proyectos/slug/ (los enlaces antiguos #sobre-mi y #p-slug llevan a ellas). */
+     Sobre mí: /sobre-mi/ · Proyectos: /proyectos/slug/ · En inglés: /en/, /en/about/ y /en/projects/slug/ (los enlaces antiguos #sobre-mi y #p-slug llevan a ellas). */
   function findProject(slug) {
     return PROJECTS.find(function (x) { return x.slug === slug && !x.soon; });
   }
   function route(opts) {
     opts = opts || {};
     var hash = decodeURIComponent((location.hash || '').replace(/^#/, ''));
-    var m = location.pathname.match(/\/proyectos\/([^\/]+)\/?$/);
+    var m = location.pathname.match(lang === 'en' ? /^\/en\/projects\/([^\/]+)\/?$/ : /\/proyectos\/([^\/]+)\/?$/);
     var view = 'home', anchor = null, project = null;
     if (m) {
       project = findProject(decodeURIComponent(m[1]));
       if (project) view = 'project';
-    } else if (/\/sobre-mi\/?$/.test(location.pathname)) view = 'about';
+    } else if ((lang === 'en' ? /^\/en\/about\/?$/ : /\/sobre-mi\/?$/).test(location.pathname)) view = 'about';
     else if (hash.indexOf('p-') === 0 && findProject(hash.slice(2))) {
       location.replace(projectUrl(findProject(hash.slice(2))));   // enlace antiguo → página propia
       return;
     } else if (hash === 'sobre-mi') {
-      location.replace('sobre-mi/');   // enlace antiguo → página propia
+      location.replace(aboutUrl());   // enlace antiguo → página propia
       return;
     } else if (hash === 'proyectos' || hash === 'contacto') anchor = hash;
     // dirección que no existe: se muestra la portada con su dirección correcta
-    if (view === 'home' && !/^\/(index\.html)?$/.test(location.pathname) && history.replaceState) {
-      history.replaceState(null, '', '/' + location.hash);
+    if (view === 'home' && !/^\/(en\/?)?(index\.html)?$/.test(location.pathname) && history.replaceState) {
+      history.replaceState(null, '', (lang === 'en' ? '/en/' : '/') + location.hash);
     }
 
     if (view === 'about') setApp(viewAbout());
@@ -809,6 +812,13 @@
     document.querySelectorAll('[data-lang]').forEach(function (b) {
       b.setAttribute('aria-pressed', String(b.getAttribute('data-lang') === lang));
     });
+    // enlaces de la cabecera: a las páginas del idioma elegido
+    var urls = { proyectos: homeUrl('proyectos'), 'sobre-mi': aboutUrl(), contacto: homeUrl('contacto') };
+    document.querySelectorAll('.nav a[data-route]').forEach(function (a) { a.setAttribute('href', urls[a.getAttribute('data-route')]); });
+    var brand = document.querySelector('.brand'), skip = document.querySelector('.skip');
+    if (brand) { brand.setAttribute('href', homeUrl('inicio')); brand.setAttribute('aria-label', lang === 'en' ? 'Ana Soria, home' : 'Ana Soria, inicio'); }
+    if (skip) { skip.textContent = lang === 'en' ? 'Skip to content' : 'Saltar al contenido'; skip.setAttribute('href', location.pathname + location.search + '#app'); }
+    nav.setAttribute('aria-label', lang === 'en' ? 'Main' : 'Principal');
     // botones de abajo del panel del menú del móvil: LinkedIn y el CV en el idioma elegido
     var li = document.getElementById('nav-li'), cv = document.getElementById('nav-cv');
     if (SITE && li && SITE.linkedin) li.href = SITE.linkedin;
@@ -816,11 +826,23 @@
   }
 
   /* ---------- idioma ---------- */
+  // Al cambiar de idioma cambia también la dirección, sin recargar y sin moverse del sitio
+  function switchUrl(l) {
+    var p = location.pathname, m;
+    if (l === 'en') p = (m = p.match(/^\/proyectos\/([^\/]+)/)) ? '/en/projects/' + m[1] + '/' : /^\/sobre-mi/.test(p) ? '/en/about/' : '/en/';
+    else p = (m = p.match(/^\/en\/projects\/([^\/]+)/)) ? '/proyectos/' + m[1] + '/' : /^\/en\/about/.test(p) ? '/sobre-mi/' : '/';
+    if (!document.querySelector('base')) {   // las rutas de imágenes y enlaces salen siempre de la raíz
+      var b = document.createElement('base'); b.setAttribute('href', '/'); document.head.insertBefore(b, document.head.firstChild);
+    }
+    history.replaceState(history.state, '', p + location.search + location.hash);
+  }
   document.querySelectorAll('[data-lang]').forEach(function (b) {
     b.addEventListener('click', function () {
       var l = b.getAttribute('data-lang');
       if (l === lang) return;
-      lang = l; store('ael-lang', l);
+      store('ael-lang', l);
+      switchUrl(l);
+      lang = l;
       route({ keepScroll: true });
     });
   });

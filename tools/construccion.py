@@ -20,8 +20,9 @@ ROOT = Path(__file__).resolve().parent.parent
 
 
 def paginas():
-    fijas = [ROOT / 'index.html', ROOT / '404.html', ROOT / 'sobre-mi/index.html']
-    return fijas + sorted((ROOT / 'proyectos').glob('*/index.html'))
+    fijas = [ROOT / 'index.html', ROOT / '404.html', ROOT / 'sobre-mi/index.html',
+             ROOT / 'en/index.html', ROOT / 'en/about/index.html']
+    return fijas + sorted((ROOT / 'proyectos').glob('*/index.html')) + sorted((ROOT / 'en/projects').glob('*/index.html'))
 
 
 def git(*args):

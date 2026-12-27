@@ -620,7 +620,6 @@ ul, ol { margin: 0; padding: 0; }
 }
 
 /* Páginas de proyecto ya pintadas en español: si la visita es en inglés, se esperan los textos en inglés */
-html[lang="en"] #app[data-prerender] { visibility: hidden; }
 
 /* =========================================================
    Tema pastel (nov 2026), al estilo de monos.pro

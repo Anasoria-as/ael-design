@@ -6,6 +6,7 @@ Crea, a partir de index.html y de content/*.json:
   - sobre-mi/index.html          · la página «Sobre mí», ya pintada
   - proyectos/<slug>/index.html  · una página por proyecto, ya pintada, con su título,
                                    descripción, imagen al compartir y datos estructurados
+  - en/…                         · las mismas páginas en inglés: en/, en/about/ y en/projects/<slug>/
   - 404.html                     · respaldo: un proyecto nuevo funciona aunque aún no tenga página
   - assets/img/og/<slug>.jpg     · imagen 1200×630 para WhatsApp, LinkedIn, etc.
   - sitemap.xml                  · mapa de la web con todas las páginas y sus imágenes
@@ -61,6 +62,32 @@ def t(v, lang='es'):
     return v if v is not None else ''
 
 
+# Direcciones en cada idioma
+HOME = {'es': '', 'en': 'en/'}
+ABOUT = {'es': 'sobre-mi/', 'en': 'en/about/'}
+PROJ = {'es': 'proyectos/', 'en': 'en/projects/'}
+
+# Datos de Ana en inglés (lo que no está aquí se copia de los de index.html)
+PERSON_EN = {
+    'jobTitle': 'Art Director & UX/UI Specialist',
+    'description': 'Art director and UX/UI specialist in Madrid with more than 6 years of experience in design: branding, visual identity, e-commerce and web design.',
+    'knowsAbout': ['Graphic design', 'Branding', 'Visual identity', 'UX/UI design', 'Web design', 'E-commerce', 'Art direction',
+                   'Editorial design', 'Figma', 'HTML', 'CSS', 'JavaScript', 'Generative AI'],
+}
+OG_ALT_EN = 'Portfolio of Ana Soria Ael, Art Director & UX/UI Specialist: the website on desktop and mobile'
+
+
+def alternates(es, en):
+    """Etiquetas que le dicen a Google que las dos páginas son la misma en otro idioma."""
+    return ''.join(f'<link rel="alternate" hreflang="{h}" href="{SITE_URL}{u}">\n' for h, u in (('es', es), ('en', en), ('x-default', es)))
+
+
+def write(url, text):
+    d = ROOT / url
+    d.mkdir(parents=True, exist_ok=True)
+    (d / 'index.html').write_text(text, encoding='utf-8')
+
+
 def absurl(path):
     return SITE_URL + str(path).lstrip('/')
 
@@ -89,14 +116,22 @@ def sub1(pattern, repl, text, flags=re.S):
 
 
 def build(tpl, *, title, desc=None, canonical=None, og=None, jsonld=None, robots='index, follow, max-image-preview:large',
-          skip_href='#app', app_html=None, app_hash=None, footer_html=None):
+          skip_href='#app', app_html=None, app_hash=None, footer_html=None,
+          lang='es', alt=None, header_html=None):
     e = lambda s: html.escape(s, quote=True)
     s = sub1(r'<meta charset="utf-8">\n', '<meta charset="utf-8">\n<base href="/">\n', tpl)
     s = sub1(r'<title>.*?</title>', '<title>' + e(title) + '</title>', s)
     s = sub1(r'<meta name="robots" content="[^"]*">', '<meta name="robots" content="' + robots + '">', s)
     if desc is not None:
         s = sub1(r'<meta name="description" content="[^"]*">', '<meta name="description" content="' + e(desc) + '">', s)
-    s = sub1(r'<link rel="canonical" href="[^"]*">\n', ('<link rel="canonical" href="' + canonical + '">\n') if canonical else '', s)
+    s = sub1(r'<link rel="canonical" href="[^"]*">\n', ('<link rel="canonical" href="' + canonical + '">\n' + (alternates(*alt) if alt else '')) if canonical else '', s)
+    if lang == 'en':
+        s = sub1(r'<html lang="es">', '<html lang="en">', s)
+        s = sub1(r'(?<=<meta property="og:locale" content=")es_ES', 'en_GB', s)
+        s = sub1(r'(?<=<meta property="og:locale:alternate" content=")en_GB', 'es_ES', s)
+        s = sub1(r'(?<=<a class="skip" href="#app">)[^<]*', 'Skip to content', s)
+    if header_html is not None:
+        s = sub1(r'(?<=<header class="topbar" id="topbar">).*?(?=</header>)', header_html, s)
     if og:
         for k, v in og.items():
             s = sub1(r'<meta property="og:' + re.escape(k) + r'" content="[^"]*">',
@@ -131,6 +166,7 @@ def main():
     # la portada se guarda ya pintada: aquí se vacía para usarla de plantilla
     tpl = sub1(r'<main id="app"[^>]*>.*?</main>', '<main id="app" tabindex="-1">' + NOSCRIPT + '</main>', tpl)
     tpl = sub1(r'<footer class="footer" id="footer">.*?</footer>', '<footer class="footer" id="footer"></footer>', tpl)
+    tpl = re.sub(r'<link rel="alternate" hreflang=[^>]*>\n', '', tpl)
     uc = ROOT / 'en-construccion/index.html'
     if uc.exists():
         uc.write_text(sub1(r'href="/assets/css/style\.css(\?v=[^"]*)?"', f'href="/assets/css/style.css?v={css_v}"',
@@ -148,12 +184,11 @@ def main():
     # 2 · imágenes para compartir y páginas sin pintar (para poder pintarlas después)
     for p in projects:
         og_image(p['cover'], ROOT / 'assets/img/og' / (p['slug'] + '.jpg'))
-        d = ROOT / 'proyectos' / p['slug']
-        d.mkdir(parents=True, exist_ok=True)
-        (d / 'index.html').write_text(build(tpl, title=t(p['title'])), encoding='utf-8')
+        for l in ('es', 'en'):
+            write(PROJ[l] + p['slug'], build(tpl, title=t(p['title'], l)))
 
-    (ROOT / 'sobre-mi').mkdir(exist_ok=True)
-    (ROOT / 'sobre-mi/index.html').write_text(build(tpl, title='Sobre mí'), encoding='utf-8')
+    for u in (ABOUT['es'], HOME['en'], ABOUT['en']):
+        write(u, build(tpl, title='Ana Soria Ael'))
 
     # datos de Ana (los mismos de la portada), para reutilizarlos en las demás páginas
     home_ld = json.loads(re.search(r'<script type="application/ld\+json">(.*?)</script>', tpl, re.S).group(1))
@@ -161,7 +196,7 @@ def main():
 
     # quita páginas de proyectos que ya no existen
     keep = {p['slug'] for p in projects}
-    for d in (ROOT / 'proyectos').iterdir():
+    for d in [*(ROOT / PROJ['es']).iterdir(), *(ROOT / PROJ['en']).iterdir()]:
         if d.is_dir() and d.name not in keep:
             (d / 'index.html').unlink(missing_ok=True)
             try:
@@ -177,7 +212,6 @@ def main():
     try:
         with sync_playwright() as pw:
             browser = pw.chromium.launch()
-            page = browser.new_page(viewport={'width': 1280, 'height': 900}, locale='es-ES')
             def capture(url):
                 page.goto(f'http://localhost:{port}/{url}', wait_until='networkidle')
                 page.wait_for_function("document.getElementById('app').hasAttribute('data-h')")
@@ -192,68 +226,88 @@ def main():
                     app: document.getElementById('app').innerHTML,
                     hash: document.getElementById('app').getAttribute('data-h'),
                     footer: document.getElementById('footer').innerHTML,
+                    header: document.getElementById('topbar').innerHTML,
                     title: document.title,
                     desc: document.querySelector('meta[name=description]').content })""")
                 return got
 
-            # portada (se quitan las medidas que app.js calcula para esta pantalla)
-            got = capture('')
-            home = re.sub(r'(<canvas\b[^>]*?) width="\d+" height="\d+"', r'\1', got['app'])
-            home = re.sub(r'(<canvas\b[^>]*?) style="[^"]*"', r'\1', home)
-            home = home.replace('quotes-slider is-scrollable', 'quotes-slider')
-            home = re.sub(r'(<span class="quotes-bar" aria-hidden="true"><i)[^>]*>', r'\1>', home)
-            out = sub1(r'<main id="app" tabindex="-1">.*?</main>',
-                       '<main id="app" tabindex="-1" data-prerender="' + got['hash'] + '">' + home + '</main>', tpl)
-            out = sub1(r'<footer class="footer" id="footer"></footer>',
-                       '<footer class="footer" id="footer">' + got['footer'] + '</footer>', out)
-            home_out = out   # se escribe al final: las demás páginas salen de la plantilla
-            print('✓ portada ·', got['title'])
+            for lang in ('es', 'en'):
+                ctx = browser.new_context(viewport={'width': 1280, 'height': 900}, locale='es-ES' if lang == 'es' else 'en-GB')
+                page = ctx.new_page()
+                who = person if lang == 'es' else {**person, **PERSON_EN}
+                site_node = {'@type': 'WebSite', '@id': WEB, 'url': SITE_URL, 'name': 'Ana Soria Ael'}
 
-            # «Sobre mí»
-            url = 'sobre-mi/'
-            got = capture(url)
-            full = SITE_URL + url
-            jsonld = {'@context': 'https://schema.org', '@graph': [
-                {'@type': 'ProfilePage', '@id': full + '#perfil', 'url': full, 'name': got['title'],
-                 'description': got['desc'], 'inLanguage': 'es', 'mainEntity': {'@id': ANA}, 'isPartOf': {'@id': WEB}},
-                person,
-                {'@type': 'WebSite', '@id': WEB, 'url': SITE_URL, 'name': 'Ana Soria Ael'},
-                {'@type': 'BreadcrumbList', 'itemListElement': [
-                    {'@type': 'ListItem', 'position': 1, 'name': 'Ana Soria Ael', 'item': SITE_URL},
-                    {'@type': 'ListItem', 'position': 2, 'name': 'Sobre mí', 'item': full}]}]}
-            out = build(tpl, title=got['title'], desc=got['desc'], canonical=full,
-                        og={'url': full, 'title': 'Sobre mí · Ana Soria Ael', 'description': got['desc']},
-                        jsonld=jsonld, skip_href='/' + url + '#app',
-                        app_html=got['app'], app_hash=got['hash'], footer_html=got['footer'])
-            (ROOT / url / 'index.html').write_text(out, encoding='utf-8')
-            print('✓', url, '·', got['title'])
+                def crumbs(name, full):
+                    return {'@type': 'BreadcrumbList', 'itemListElement': [
+                        {'@type': 'ListItem', 'position': 1, 'name': 'Ana Soria Ael', 'item': SITE_URL + ('en/' if lang == 'en' else '')},
+                        {'@type': 'ListItem', 'position': 2, 'name': name, 'item': full}]}
 
-            # proyectos
-            for p in projects:
-                url = 'proyectos/' + p['slug'] + '/'
+                # portada (se quitan las medidas que app.js calcula para esta pantalla)
+                got = capture(HOME[lang])
+                home = re.sub(r'(<canvas\b[^>]*?) width="\d+" height="\d+"', r'\1', got['app'])
+                home = re.sub(r'(<canvas\b[^>]*?) style="[^"]*"', r'\1', home)
+                home = home.replace('quotes-slider is-scrollable', 'quotes-slider')
+                home = re.sub(r'(<span class="quotes-bar" aria-hidden="true"><i)[^>]*>', r'\1>', home)
+                if lang == 'es':
+                    out = sub1(r'<main id="app" tabindex="-1">.*?</main>',
+                               '<main id="app" tabindex="-1" data-prerender="' + got['hash'] + '">' + home + '</main>', tpl)
+                    out = sub1(r'<footer class="footer" id="footer"></footer>',
+                               '<footer class="footer" id="footer">' + got['footer'] + '</footer>', out)
+                    out = sub1(r'(?<=<link rel="canonical" href="' + re.escape(SITE_URL) + r'">\n)', alternates('', 'en/'), out)
+                    home_out = out   # se escribe al final: las demás páginas salen de la plantilla
+                else:
+                    full = SITE_URL + 'en/'
+                    out = build(tpl, title=got['title'], desc=got['desc'], canonical=full, lang=lang, alt=('', 'en/'), header_html=got['header'],
+                                og={'url': full, 'title': 'Ana Soria Ael', 'description': got['desc'], 'image:alt': OG_ALT_EN},
+                                jsonld={'@context': 'https://schema.org', '@graph': [
+                                    who, {**site_node, 'inLanguage': ['es', 'en'], 'author': {'@id': ANA}}]},
+                                skip_href='/en/#app', app_html=home, app_hash=got['hash'], footer_html=got['footer'])
+                    write('en/', out)
+                print('✓', '/' + HOME[lang], '·', got['title'])
+
+                # «Sobre mí»
+                url = ABOUT[lang]
                 got = capture(url)
                 full = SITE_URL + url
-                title, summary = t(p['title']), t(p.get('summary'))
-                gallery = [g.get('src') if isinstance(g, dict) else g for g in (p.get('gallery') or [])]
-                keywords = [k for k in t(p.get('kind')).split(' · ') if k] + [k for k in (t(p.get('tags')) or []) if k]
+                name = 'Sobre mí' if lang == 'es' else 'About me'
                 jsonld = {'@context': 'https://schema.org', '@graph': [
-                    {'@type': 'CreativeWork', '@id': full + '#proyecto', 'name': title, 'description': summary, 'url': full,
-                     'image': [absurl(p['cover'])] + [absurl(g) for g in gallery[:6]],
-                     'keywords': ', '.join(dict.fromkeys(keywords)), 'inLanguage': 'es',
-                     'author': {'@id': ANA}, 'creator': {'@id': ANA}, 'isPartOf': {'@id': WEB}},
-                    person,
-                    {'@type': 'WebSite', '@id': WEB, 'url': SITE_URL, 'name': 'Ana Soria Ael'},
-                    {'@type': 'BreadcrumbList', 'itemListElement': [
-                        {'@type': 'ListItem', 'position': 1, 'name': 'Ana Soria Ael', 'item': SITE_URL},
-                        {'@type': 'ListItem', 'position': 2, 'name': title, 'item': full}]}]}
-                out = build(tpl, title=got['title'], desc=got['desc'], canonical=full,
-                            og={'url': full, 'title': title + ' · Ana Soria Ael', 'description': summary,
-                                'image': absurl('assets/img/og/' + p['slug'] + '.jpg'),
-                                'image:alt': title + ' · Ana Soria Ael'},
-                            jsonld=jsonld, skip_href='/' + url + '#app',
-                            app_html=got['app'], app_hash=got['hash'], footer_html=got['footer'])
-                (ROOT / url / 'index.html').write_text(out, encoding='utf-8')
+                    {'@type': 'ProfilePage', '@id': full + '#perfil', 'url': full, 'name': got['title'],
+                     'description': got['desc'], 'inLanguage': lang, 'mainEntity': {'@id': ANA}, 'isPartOf': {'@id': WEB}},
+                    who, site_node, crumbs(name, full)]}
+                og = {'url': full, 'title': name + ' · Ana Soria Ael', 'description': got['desc']}
+                if lang == 'en':
+                    og['image:alt'] = OG_ALT_EN
+                write(url, build(tpl, title=got['title'], desc=got['desc'], canonical=full, lang=lang, alt=(ABOUT['es'], ABOUT['en']),
+                                 header_html=got['header'] if lang == 'en' else None, og=og, jsonld=jsonld, skip_href='/' + url + '#app',
+                                 app_html=got['app'], app_hash=got['hash'], footer_html=got['footer']))
                 print('✓', url, '·', got['title'])
+
+                # proyectos
+                for p in projects:
+                    url = PROJ[lang] + p['slug'] + '/'
+                    got = capture(url)
+                    full = SITE_URL + url
+                    title, summary = t(p['title'], lang), t(p.get('summary'), lang)
+                    gallery = [g.get('src') if isinstance(g, dict) else g for g in (p.get('gallery') or [])]
+                    keywords = [k for k in t(p.get('kind'), lang).split(' · ') if k]
+                    if lang == 'es':   # las etiquetas de los proyectos solo están en español
+                        keywords += [k for k in (t(p.get('tags')) or []) if k]
+                    jsonld = {'@context': 'https://schema.org', '@graph': [
+                        {'@type': 'CreativeWork', '@id': full + ('#proyecto' if lang == 'es' else '#project'), 'name': title, 'description': summary, 'url': full,
+                         'image': [absurl(p['cover'])] + [absurl(g) for g in gallery[:6]],
+                         'keywords': ', '.join(dict.fromkeys(keywords)), 'inLanguage': lang,
+                         'author': {'@id': ANA}, 'creator': {'@id': ANA}, 'isPartOf': {'@id': WEB}},
+                        who, site_node, crumbs(title, full)]}
+                    write(url, build(tpl, title=got['title'], desc=got['desc'], canonical=full, lang=lang,
+                                     alt=(PROJ['es'] + p['slug'] + '/', PROJ['en'] + p['slug'] + '/'),
+                                     header_html=got['header'] if lang == 'en' else None,
+                                     og={'url': full, 'title': title + ' · Ana Soria Ael', 'description': summary,
+                                         'image': absurl('assets/img/og/' + p['slug'] + '.jpg'),
+                                         'image:alt': title + ' · Ana Soria Ael'},
+                                     jsonld=jsonld, skip_href='/' + url + '#app',
+                                     app_html=got['app'], app_hash=got['hash'], footer_html=got['footer']))
+                    print('✓', url, '·', got['title'])
+                ctx.close()
             browser.close()
     finally:
         srv.terminate()
@@ -263,23 +317,29 @@ def main():
     # 4 · mapa de la web
     today = datetime.date.today().isoformat()
 
-    def entry(loc, images):
+    def entry(es, en, images):
+        return one(es, es, en, images) + one(en, es, en, images)
+
+    def one(loc, es, en, images):
+        loc = SITE_URL + loc
+        alts = ''.join(f'\n    <xhtml:link rel="alternate" hreflang="{h}" href="{SITE_URL}{u}"/>' for h, u in (('es', es), ('en', en), ('x-default', es)))
         imgs = ''.join('\n    <image:image><image:loc>' + html.escape(i) + '</image:loc></image:image>' for i in dict.fromkeys(images))
-        return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>{imgs}\n  </url>\n'
+        return f'  <url>\n    <loc>{loc}</loc>\n    <lastmod>{today}</lastmod>{alts}{imgs}\n  </url>\n'
 
     site = json.loads((ROOT / 'content/site.json').read_text(encoding='utf-8'))
     xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
+           'xmlns:xhtml="http://www.w3.org/1999/xhtml" '
            'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n')
-    xml += entry(SITE_URL, [absurl('assets/img/og-ael.png')])
-    xml += entry(SITE_URL + 'sobre-mi/', [absurl(site['about']['photo'])] if site.get('about', {}).get('photo') else [])
+    xml += entry(HOME['es'], HOME['en'], [absurl('assets/img/og-ael.png')])
+    xml += entry(ABOUT['es'], ABOUT['en'], [absurl(site['about']['photo'])] if site.get('about', {}).get('photo') else [])
     for p in projects:
         gallery = [g.get('src') if isinstance(g, dict) else g for g in (p.get('gallery') or [])]
         after = [c['after'] for c in (p.get('compare') or []) if c.get('after')]
-        xml += entry(SITE_URL + 'proyectos/' + p['slug'] + '/', [absurl(p['cover'])] + [absurl(x) for x in gallery + after])
+        xml += entry(PROJ['es'] + p['slug'] + '/', PROJ['en'] + p['slug'] + '/', [absurl(p['cover'])] + [absurl(x) for x in gallery + after])
     xml += '</urlset>\n'
     (ROOT / 'sitemap.xml').write_text(xml, encoding='utf-8')
-    print('✓ sitemap.xml ·', len(projects) + 2, 'páginas')
+    print('✓ sitemap.xml ·', 2 * (len(projects) + 2), 'páginas')
 
 
 if __name__ == '__main__':

@@ -1,38 +1,121 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://anasoriaael.com/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/og-ael.png</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/og-ael.png</image:loc></image:image>
   </url>
   <url>
     <loc>https://anasoriaael.com/sobre-mi/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/sobre-mi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/sobre-mi/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/ana-sobre-mi.webp</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/about/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/sobre-mi/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/about/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/sobre-mi/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/ana-sobre-mi.webp</image:loc></image:image>
   </url>
   <url>
     <loc>https://anasoriaael.com/proyectos/vaukura/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/vaukura/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/vaukura/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/vaukura/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/vaukura.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/projects/vaukura/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/vaukura/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/vaukura/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/vaukura/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/vaukura.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://anasoriaael.com/proyectos/cashdisplay/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/cashdisplay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/cashdisplay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/cashdisplay/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/cashdisplay.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/projects/cashdisplay/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/cashdisplay/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/cashdisplay/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/cashdisplay/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/cashdisplay.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://anasoriaael.com/proyectos/eventos-ferias/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/eventos-ferias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/eventos-ferias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/eventos-ferias/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/eventos-ferias.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/projects/eventos-ferias/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/eventos-ferias/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/eventos-ferias/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/eventos-ferias/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/eventos-ferias.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://anasoriaael.com/proyectos/coches-eventos/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/coches-eventos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/coches-eventos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/coches-eventos/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/coches-eventos.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/projects/coches-eventos/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/coches-eventos/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/coches-eventos/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/coches-eventos/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/coches-eventos.jpg</image:loc></image:image>
   </url>
   <url>
     <loc>https://anasoriaael.com/proyectos/books-ia/</loc>
     <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/books-ia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/books-ia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/books-ia/"/>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-maren-ia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-aime-ia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-cala-ia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-gara-ia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-olie-ia.jpg</image:loc></image:image>
+    <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-maddie-ia.jpg</image:loc></image:image>
+  </url>
+  <url>
+    <loc>https://anasoriaael.com/en/projects/books-ia/</loc>
+    <lastmod>2026-12-27</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://anasoriaael.com/proyectos/books-ia/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://anasoriaael.com/en/projects/books-ia/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://anasoriaael.com/proyectos/books-ia/"/>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia.jpg</image:loc></image:image>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-maren-ia.jpg</image:loc></image:image>
     <image:image><image:loc>https://anasoriaael.com/assets/img/proyectos/books-ia-aime-ia.jpg</image:loc></image:image>
