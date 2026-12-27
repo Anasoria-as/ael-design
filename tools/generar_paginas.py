@@ -2,6 +2,7 @@
 """Genera las páginas propias de cada proyecto para Google y para compartir.
 
 Crea, a partir de index.html y de content/*.json:
+  - index.html                   · la portada, ya pintada (para que la lean Google y los bots de IA)
   - sobre-mi/index.html          · la página «Sobre mí», ya pintada
   - proyectos/<slug>/index.html  · una página por proyecto, ya pintada, con su título,
                                    descripción, imagen al compartir y datos estructurados
@@ -32,6 +33,26 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE_URL = 'https://anasoriaael.com/'
 ANA = SITE_URL + '#ana'
 WEB = SITE_URL + '#web'
+
+# Resumen para quien no tiene JavaScript, en las páginas que no van ya pintadas (la 404)
+NOSCRIPT = '''
+  <noscript>
+    <div class="wrap" style="padding-block:4rem">
+      <h1>Ana Soria Ael</h1>
+      <p>Directora de arte y especialista UX/UI en Madrid. Más de 6 años de experiencia en diseño, en estudio y dentro de empresa, dando forma a marcas y tiendas online: branding e identidad visual, diseño UX/UI en Figma, e-commerce, diseño editorial y dirección de arte, y maquetación con HTML, CSS y JavaScript.</p>
+      <h2>Proyectos</h2>
+      <!--proyectos--><ul>
+        <li><a href="proyectos/vaukura/">Vaukura</a> · Dirección de arte · Branding · UX/UI e-commerce</li>
+        <li><a href="proyectos/cashdisplay/">Cashdisplay</a> · Rediseño web · E-commerce B2B · Dirección de arte</li>
+        <li><a href="proyectos/eventos-ferias/">Eventos, ferias y gran formato</a> · Producción de eventos · Gran formato · Preimpresión</li>
+        <li><a href="proyectos/coches-eventos/">Coches para eventos</a> · Diseño web · Imagen con IA</li>
+        <li><a href="proyectos/books-ia/">IA generativa para creación de contenido</a> · Dirección de arte · IA generativa</li>
+      </ul><!--/proyectos-->
+      <p><a href="sobre-mi/">Sobre mí</a>: experiencia, formación e idiomas.</p>
+      <p>Contacto: <a href="mailto:anasoria.as@gmail.com">anasoria.as@gmail.com</a> · <a href="https://www.linkedin.com/in/anasoriaael">LinkedIn</a></p>
+    </div>
+  </noscript>
+'''
 
 
 def t(v, lang='es'):
@@ -107,6 +128,9 @@ def main():
     tpl = (ROOT / 'index.html').read_text(encoding='utf-8')
     tpl = sub1(r'href="assets/css/style\.css(\?v=[^"]*)?"', f'href="assets/css/style.css?v={css_v}"', tpl)
     tpl = sub1(r'src="assets/js/app\.js(\?v=[^"]*)?"', f'src="assets/js/app.js?v={js_v}"', tpl)
+    # la portada se guarda ya pintada: aquí se vacía para usarla de plantilla
+    tpl = sub1(r'<main id="app"[^>]*>.*?</main>', '<main id="app" tabindex="-1">' + NOSCRIPT + '</main>', tpl)
+    tpl = sub1(r'<footer class="footer" id="footer">.*?</footer>', '<footer class="footer" id="footer"></footer>', tpl)
     uc = ROOT / 'en-construccion/index.html'
     if uc.exists():
         uc.write_text(sub1(r'href="/assets/css/style\.css(\?v=[^"]*)?"', f'href="/assets/css/style.css?v={css_v}"',
@@ -172,6 +196,19 @@ def main():
                     desc: document.querySelector('meta[name=description]').content })""")
                 return got
 
+            # portada (se quitan las medidas que app.js calcula para esta pantalla)
+            got = capture('')
+            home = re.sub(r'(<canvas\b[^>]*?) width="\d+" height="\d+"', r'\1', got['app'])
+            home = re.sub(r'(<canvas\b[^>]*?) style="[^"]*"', r'\1', home)
+            home = home.replace('quotes-slider is-scrollable', 'quotes-slider')
+            home = re.sub(r'(<span class="quotes-bar" aria-hidden="true"><i)[^>]*>', r'\1>', home)
+            out = sub1(r'<main id="app" tabindex="-1">.*?</main>',
+                       '<main id="app" tabindex="-1" data-prerender="' + got['hash'] + '">' + home + '</main>', tpl)
+            out = sub1(r'<footer class="footer" id="footer"></footer>',
+                       '<footer class="footer" id="footer">' + got['footer'] + '</footer>', out)
+            home_out = out   # se escribe al final: las demás páginas salen de la plantilla
+            print('✓ portada ·', got['title'])
+
             # «Sobre mí»
             url = 'sobre-mi/'
             got = capture(url)
@@ -220,6 +257,8 @@ def main():
             browser.close()
     finally:
         srv.terminate()
+
+    (ROOT / 'index.html').write_text(home_out, encoding='utf-8')
 
     # 4 · mapa de la web
     today = datetime.date.today().isoformat()

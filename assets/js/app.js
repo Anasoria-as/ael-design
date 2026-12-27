@@ -48,7 +48,7 @@
     var parts = String(t(p.kind) || '').split(' · ').filter(Boolean).map(function (k, i) {
       return i && /^[A-ZÁÉÍÓÚÑ](?![A-ZÁÉÍÓÚÑ])/.test(k) ? k.charAt(0).toLowerCase() + k.slice(1) : k;   // «IA», «UX/UI» se quedan igual
     });
-    var kind = parts.length > 1 ? parts.slice(0, -1).join(', ') + ' y ' + parts[parts.length - 1] : (parts[0] || '');
+    var kind = parts.length > 1 ? parts.slice(0, -1).join(', ') + (/^(i|hi(?!e))/i.test(parts[parts.length - 1]) ? ' e ' : ' y ') + parts[parts.length - 1] : (parts[0] || '');
     if (lang === 'en' && parts.length > 1) kind = parts.slice(0, -1).join(', ') + ' & ' + parts[parts.length - 1];
     var full = t(p.title) + (kind ? ' · ' + kind : '') + ' · Ana Soria Ael';
     return full.length <= 72 ? full : t(p.title) + ' · Ana Soria Ael';
