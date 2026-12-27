@@ -258,7 +258,8 @@ def main():
                 else:
                     full = SITE_URL + 'en/'
                     out = build(tpl, title=got['title'], desc=got['desc'], canonical=full, lang=lang, alt=('', 'en/'), header_html=got['header'],
-                                og={'url': full, 'title': 'Ana Soria Ael', 'description': got['desc'], 'image:alt': OG_ALT_EN},
+                                og={'url': full, 'title': 'Ana Soria Ael', 'description': got['desc'],
+                                    'image': absurl('assets/img/og-ael-en.png'), 'image:alt': OG_ALT_EN},
                                 jsonld={'@context': 'https://schema.org', '@graph': [
                                     who, {**site_node, 'inLanguage': ['es', 'en'], 'author': {'@id': ANA}}]},
                                 skip_href='/en/#app', app_html=home, app_hash=got['hash'], footer_html=got['footer'])
@@ -276,6 +277,7 @@ def main():
                     who, site_node, crumbs(name, full)]}
                 og = {'url': full, 'title': name + ' · Ana Soria Ael', 'description': got['desc']}
                 if lang == 'en':
+                    og['image'] = absurl('assets/img/og-ael-en.png')
                     og['image:alt'] = OG_ALT_EN
                 write(url, build(tpl, title=got['title'], desc=got['desc'], canonical=full, lang=lang, alt=(ABOUT['es'], ABOUT['en']),
                                  header_html=got['header'] if lang == 'en' else None, og=og, jsonld=jsonld, skip_href='/' + url + '#app',
