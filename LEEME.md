@@ -102,6 +102,7 @@ Cada proyecto tiene su propia dirección, por ejemplo `anasoriaael.com/proyectos
 Cada página tiene su dirección en inglés: `/en/`, `/en/about/` y `/en/projects/<proyecto>/`. Las crea también `tools/generar_paginas.py`, con los textos `"en"` de `content/`; no se editan a mano.
 
 - El botón ES/EN cambia de idioma y de dirección sin recargar. Para enviar la web en inglés, comparte `anasoriaael.com/en/`.
+- `anasoriaael.com/es/` solo redirige a la portada en español (`es/index.html`).
 - Quien entra en la dirección en español con el navegador en otro idioma pasa solo a la versión en inglés (los buscadores y bots, no). Lo hace el primer script de `index.html`.
 
 ## Web en construcción
